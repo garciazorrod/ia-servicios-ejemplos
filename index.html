@@ -263,6 +263,25 @@
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--muted);
+      border-radius: 7px;
+      text-decoration: none;
+    }
+
+    a.group-header:hover {
+      background: var(--surface-2);
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    a.group-header.active {
+      color: #fff;
+      background: var(--accent-soft);
+    }
+
+    .file-badge.live {
+      color: #6ef3ba;
+      border-color: rgba(46, 196, 134, 0.45);
+      background: rgba(46, 196, 134, 0.12);
     }
 
     .file-badge {
@@ -318,6 +337,146 @@
       flex: 1;
       position: relative;
       overflow: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .choice-bar {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      flex-shrink: 0;
+    }
+
+    .choice-bar.visible {
+      display: flex;
+    }
+
+    .choice-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      text-decoration: none;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .choice-chip:hover {
+      background: #233158;
+      border-color: #465d94;
+      text-decoration: none;
+    }
+
+    .choice-chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .choice-chip.live {
+      border-color: rgba(46, 196, 134, 0.5);
+      color: #8bf7c8;
+    }
+
+    .choice-chip.live.active {
+      background: var(--green);
+      border-color: var(--green);
+      color: #072217;
+    }
+
+    .hero-box {
+      background: linear-gradient(135deg, rgba(79, 124, 255, 0.14), rgba(46, 196, 134, 0.08));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hero-box h1 {
+      margin: 0;
+      font-size: 21px;
+    }
+
+    .hero-box p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .choice-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.15s, transform 0.12s;
+    }
+
+    .choice-card:hover {
+      border-color: #4a63a0;
+      transform: translateY(-1px);
+    }
+
+    .choice-card.featured {
+      border-color: rgba(46, 196, 134, 0.55);
+      background: linear-gradient(180deg, rgba(46, 196, 134, 0.08), var(--surface));
+    }
+
+    .choice-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .choice-card h3 {
+      margin: 0;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .choice-card p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .embed-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 16px;
+      background: rgba(46, 196, 134, 0.1);
+      border-bottom: 1px solid rgba(46, 196, 134, 0.35);
+      font-size: 13px;
     }
 
     iframe.doc-frame {
@@ -580,6 +739,7 @@
         <div class="breadcrumb" id="breadcrumb">Cargando...</div>
         <div id="viewerMeta" style="font-size: 12px; color: var(--muted);"></div>
       </div>
+      <div class="choice-bar" id="choiceBar"></div>
       <div class="viewer-body" id="viewerBody"></div>
     </main>
   </div>
@@ -590,6 +750,7 @@
     const REPO_OWNER = "garciazorrod";
     const REPO_NAME = "ia-servicios-ejemplos";
     const DEFAULT_BRANCH = "main";
+    const DEFAULT_PROJECT = "ProyectoIAGrupo2";
     const DEFAULT_ENTRY = "ProyectoIAGrupo2/Proyecto_Grupo2_Auditoria.html";
 
     // Registro base: garantiza funcionamiento sin conexión o en modo local (file://).
@@ -600,13 +761,23 @@
         title: "Proyecto Grupo 2 · Auditoría y Riesgo",
         description: "Gobierno de Datos, Auditoría y Bloqueo Preventivo de Órdenes (MongoDB Atlas + Isolation Forest + LOF + DBSCAN).",
         mainHtml: "ProyectoIAGrupo2/Proyecto_Grupo2_Auditoria.html",
+        externalLinks: [
+          {
+            id: "streamlit",
+            label: "App en vivo (Streamlit)",
+            description: "Consola interactiva de control y semáforo de riesgo desplegada en Streamlit Community Cloud.",
+            url: "https://proyectoterminado.streamlit.app/",
+            embedUrl: "https://proyectoterminado.streamlit.app/?embed=true",
+            icon: "🚀"
+          }
+        ],
         files: [
-          { path: "ProyectoIAGrupo2/Proyecto_Grupo2_Auditoria.html", label: "Informe HTML (Notebook)" },
-          { path: "ProyectoIAGrupo2/README.md", label: "README del proyecto" },
-          { path: "ProyectoIAGrupo2/dss_auditoria.py", label: "Consola Streamlit (Python)" },
-          { path: "ProyectoIAGrupo2/Proyecto_Grupo2_Auditoria.ipynb", label: "Notebook (.ipynb)" },
-          { path: "ProyectoIAGrupo2/requirements.txt", label: "Dependencias" },
-          { path: "ProyectoIAGrupo2/modelo_auditoria.joblib", label: "Modelo entrenado (.joblib)" }
+          { path: "ProyectoIAGrupo2/Proyecto_Grupo2_Auditoria.html", label: "Informe HTML (Notebook)", role: "Ver análisis completo, gráficos, semáforo e impacto en HTML." },
+          { path: "ProyectoIAGrupo2/README.md", label: "Qué trae (README)", role: "Resumen del proyecto, integrantes, estructura y decisiones soportadas." },
+          { path: "ProyectoIAGrupo2/dss_auditoria.py", label: "Código App (dss_auditoria.py)", role: "Código fuente Python de la consola Streamlit y reglas de riesgo." },
+          { path: "ProyectoIAGrupo2/Proyecto_Grupo2_Auditoria.ipynb", label: "Notebook (.ipynb)", role: "Celdas ejecutadas, pipeline de MongoDB y entrenamiento." },
+          { path: "ProyectoIAGrupo2/requirements.txt", label: "Dependencias (requirements.txt)", role: "Lista de librerías necesarias para ejecutar el proyecto." },
+          { path: "ProyectoIAGrupo2/modelo_auditoria.joblib", label: "Modelo entrenado (.joblib)", role: "Artefacto serializado (4.29 MB) que carga la aplicación Streamlit." }
         ]
       }
     ];
@@ -614,6 +785,158 @@
     const STATIC_ROOT_FILES = [
       { path: "README.md", label: "README Principal" }
     ];
+
+    // Respaldo para apertura local con doble clic (file://) cuando fetch() está bloqueado por CORS.
+    const LOCAL_TEXT_FALLBACK = {
+      "ProyectoIAGrupo2/README.md": `# Grupo 2 · Gobierno de Datos, Auditoría y Bloqueo Preventivo de Órdenes
+
+Proyecto de toma de decisiones con aprendizaje no supervisado sobre la base \`ecommerce_taller\` (MongoDB Atlas).
+
+## Integrantes
+- David Santiago Garcia Zorro 202624752.
+
+## Estructura
+| Archivo | Descripción |
+|---|---|
+| \`Proyecto_Grupo2_Auditoria.ipynb\` | Notebook: pipeline en MongoDB, calidad de datos, Isolation Forest + LOF + DBSCAN, semáforo e impacto |
+| \`Proyecto_Grupo2_Auditoria.html\` | Notebook exportado (se publica con GitHub Pages) |
+| \`dss_auditoria.py\` | Consola de Control y Semáforo de Riesgo (Streamlit) |
+| \`modelo_auditoria.joblib\` | Artefacto del modelo que lee la app |
+| \`requirements.txt\` | Dependencias para Streamlit Community Cloud |
+
+## Decisiones que soporta
+1. Umbrales de Aprobación automática / Revisión manual / Bloqueo preventivo.
+2. Canales y métodos de pago con doble validación.
+3. Reglas de cuarentena de datos antes de reportes financieros.`,
+      "ProyectoIAGrupo2/requirements.txt": `pymongo==4.20.2\ndnspython\npandas==3.1.2\nnumpy==2.5.5\nscikit-learn==1.9.1\njoblib==1.6.0`,
+      "ProyectoIAGrupo2/dss_auditoria.py": `\"\"\"Consola de Control y Semáforo de Riesgo · Grupo 2 · ecommerce_taller\"\"\"
+from pathlib import Path
+import joblib
+import numpy as np
+import pandas as pd
+import streamlit as st
+
+st.set_page_config(page_title="Semáforo de Riesgo de Órdenes", page_icon="🚦", layout="wide")
+
+@st.cache_resource
+def cargar():
+    return joblib.load(Path(__file__).resolve().parent / "modelo_auditoria.joblib")
+
+art = cargar()
+FEATURES = art["features"]
+COLOR = {"Verde": "#2ca02c", "Amarillo": "#f2c200", "Rojo": "#d62728"}
+ACCION = {"Verde": "Aprobación automática", "Amarillo": "Revisión manual", "Rojo": "Bloqueo preventivo"}
+
+def percentil(ref, s):
+    return float(np.searchsorted(ref, s) / len(ref) * 100)
+
+def veredicto(riesgo, entrega, desv_abs, desv_pct, amarillo, rojo):
+    if riesgo >= rojo or desv_pct > 0.05:
+        return "Rojo"
+    if riesgo >= amarillo or entrega < 0 or desv_abs > 0.01:
+        return "Amarillo"
+    return "Verde"
+
+# ---------------- Barra lateral: parámetros de política ----------------
+st.sidebar.header("⚙️ Política de riesgo")
+amarillo = st.sidebar.slider("Umbral Amarillo (revisión)", 50, 99, int(art["umbral_amarillo"]))
+rojo = st.sidebar.slider("Umbral Rojo (bloqueo)", amarillo, 100, max(int(art["umbral_rojo"]), amarillo))
+costo_rev = st.sidebar.number_input("Costo de revisión manual (USD)", 0.0, 500.0, float(art["costo_revision"]))
+pct_fraude = st.sidebar.slider("% de bloqueos que serían pérdida real", 0, 100, int(art["pct_fraude_rojos"] * 100)) / 100
+
+st.title("🚦 Consola de Control y Semáforo de Riesgo")
+st.caption("Evaluación en tiempo real de órdenes entrantes con Isolation Forest + LOF · base ecommerce_taller (MongoDB Atlas)")
+
+tab1, tab2, tab3, tab4 = st.tabs(["Evaluar una orden", "Casos auditables", "Canales y pagos", "Impacto y reglas"])
+
+# ---------------- 1. Evaluador ----------------
+with tab1:
+    c1, c2, c3 = st.columns(3)
+    total = c1.number_input("total_orden", 0.0, 1_000_000.0, float(round(art["mediana_total"], 2)), step=10.0)
+    suma = c1.number_input("Suma de ítems (cantidad × precio)", 0.0, 1_000_000.0, float(round(art["mediana_total"], 2)), step=10.0)
+    n_items = c2.number_input("Ítems distintos en la orden", 1, 50, 2)
+    cantidad = c2.number_input("Unidades totales", 1, 500, 3)
+    entrega = c3.number_input("tiempo_entrega_dias", -30, 200, 10)
+    primera = c3.checkbox("Primera compra del cliente", value=False)
+    dias_rec = c3.number_input("Días desde su compra anterior", 0, 3000, 30, disabled=primera)
+    canal = c1.selectbox("Canal de venta", art["canales"])
+    metodo = c2.selectbox("Método de pago", art["metodos"])
+
+    if st.button("Evaluar orden", type="primary"):
+        desv_abs = abs(total - suma)
+        desv_pct = desv_abs / max(total, 1.0)
+        dias = art["imputacion"]["dias_desde_anterior"] if primera else dias_rec
+        fila = pd.DataFrame([{
+            "log_total": np.log1p(max(total, 0)), "desv_abs": desv_abs, "desv_pct": desv_pct,
+            "n_items": n_items, "cantidad_total": cantidad, "tiempo_entrega_dias": entrega,
+            "log_dias_recompra": np.log1p(max(dias, 0)),
+        }])[FEATURES]
+        X = art["scaler"].transform(fila)
+        p_iso = percentil(art["ref_iso"], float(-art["iso"].score_samples(X)[0]))
+        p_lof = percentil(art["ref_lof"], float(-art["lof"].score_samples(X)[0]))
+        riesgo = (p_iso + p_lof) / 2
+        v = veredicto(riesgo, entrega, desv_abs, desv_pct, amarillo, rojo)
+
+        st.markdown(f"<div style='background:{COLOR[v]};padding:18px;border-radius:12px;color:white;font-size:1.6rem;font-weight:700'>"
+                    f"{v.upper()} · {ACCION[v]}</div>", unsafe_allow_html=True)
+
+        monto = max(total, suma)
+        m1, m2, m3, m4 = st.columns(4)
+        m1.metric("Riesgo (0-100)", f"{riesgo:.1f}")
+        m2.metric("Isolation Forest (pct)", f"{p_iso:.1f}")
+        m3.metric("LOF (pct)", f"{p_lof:.1f}")
+        m4.metric("Monto en riesgo retenido", f"\${total:,.2f}" if v == "Rojo" else "\$0.00")
+        if v == "Amarillo":
+            st.info(f"Monto en revisión: \${total:,.2f} · costo estimado de revisión: \${costo_rev:,.2f}")
+
+        motivos = []
+        if entrega < 0: motivos.append("tiempo de entrega **negativo** (regla de cuarentena)")
+        if desv_abs > 0.01: motivos.append(f"el total no coincide con la suma de ítems (diferencia \${desv_abs:,.2f})")
+        top = np.argsort(-np.abs(X[0]))[:3]
+        motivos += [f"**{FEATURES[i]}** se aleja {X[0][i]:+.1f} IQR de una orden típica" for i in top]
+        st.subheader("¿Por qué?")
+        for m in motivos: st.write("• " + m)
+        if canal in art["res_canal"].index and art["res_canal"].loc[canal, "doble_validacion"]:
+            st.warning(f"El canal **{canal}** está marcado para doble validación.")
+        if metodo in art["res_metodo"].index and art["res_metodo"].loc[metodo, "doble_validacion"]:
+            st.warning(f"El método de pago **{metodo}** está marcado para doble validación.")
+
+# ---------------- 2. Casos auditables ----------------
+with tab2:
+    top_casos = art["top_casos"]
+    filtro = st.multiselect("Semáforo", ["Rojo", "Amarillo"], default=["Rojo", "Amarillo"])
+    st.dataframe(top_casos[top_casos["semaforo"].isin(filtro)], width="stretch", hide_index=True)
+    st.download_button("Descargar casos (CSV)", top_casos.to_csv(index=False).encode("utf-8"), "casos_auditables.csv", "text/csv")
+
+# ---------------- 3. Canales y métodos ----------------
+with tab3:
+    a, b = st.columns(2)
+    a.subheader("Por canal de venta")
+    a.bar_chart(art["res_canal"][["pct_rojo", "pct_amarillo"]])
+    a.dataframe(art["res_canal"], width="stretch")
+    b.subheader("Por método de pago")
+    b.bar_chart(art["res_metodo"][["pct_rojo", "pct_amarillo"]])
+    b.dataframe(art["res_metodo"], width="stretch")
+    st.caption("doble_validacion = True cuando la tasa de alerta supera en más de 20 % la media.")
+
+# ---------------- 4. Impacto y reglas ----------------
+with tab4:
+    k = art["kpis"]
+    c1, c2, c3, c4 = st.columns(4)
+    c1.metric("Órdenes analizadas", f"{k['ordenes']:,}")
+    c2.metric("Bloqueos (Rojo)", f"{k['n_rojo']:,}")
+    c3.metric("Revisiones (Amarillo)", f"{k['n_amarillo']:,}")
+    c4.metric("Monto retenido", f"\${k['monto_retenido_rojo']:,.0f}")
+    st.metric("Pérdida evitada estimada", f"\${k['monto_retenido_rojo'] * pct_fraude:,.0f}",
+              help="Supuesto editable en la barra lateral: % de bloqueos que serían pérdida real.")
+    st.metric("Costo de revisión manual", f"\${k['n_amarillo'] * costo_rev:,.0f}")
+    st.markdown("""
+**Reglas de cuarentena (antes de reportes financieros):** órdenes con \`tiempo_entrega_dias < 0\`, total distinto de la suma de ítems,
+cliente inexistente o total ≤ 0.
+
+**Limitaciones:** sin etiquetas de fraude, el modelo detecta *rareza*, no fraude comprobado; los costos son supuestos; los umbrales deben recalibrarse con retroalimentación de auditoría.
+""")`
+    };
 
     let state = {
       groups: [],
@@ -657,6 +980,7 @@
         title: p.title,
         description: p.description,
         mainHtml: p.mainHtml,
+        externalLinks: p.externalLinks ? [...p.externalLinks] : [],
         files: [...p.files]
       }));
       state.rootFiles = [...STATIC_ROOT_FILES];
@@ -684,6 +1008,7 @@
             title: p.title,
             description: p.description,
             mainHtml: p.mainHtml,
+            externalLinks: p.externalLinks ? [...p.externalLinks] : [],
             files: []
           });
         }
@@ -701,6 +1026,7 @@
                 title: folder,
                 description: `Carpeta de proyecto subida al repositorio (${folder}).`,
                 mainHtml: null,
+                externalLinks: [],
                 files: []
               });
             }
@@ -708,7 +1034,8 @@
             const staticMeta = STATIC_PROJECTS.find((sp) => sp.folder === folder)?.files.find((f) => f.path === item.path);
             g.files.push({
               path: item.path,
-              label: staticMeta ? staticMeta.label : item.path.slice(folder.length + 1)
+              label: staticMeta ? staticMeta.label : item.path.slice(folder.length + 1),
+              role: staticMeta ? staticMeta.role : ""
             });
             if (!g.mainHtml && extOf(item.path) === "html") {
               g.mainHtml = item.path;
@@ -745,6 +1072,21 @@
       $("syncText").textContent = text;
     }
 
+    function fileIcon(path) {
+      const ext = extOf(path);
+      if (ext === "html" || ext === "htm") return "🌐";
+      if (ext === "md") return "📝";
+      if (ext === "ipynb") return "📓";
+      if (ext === "py") return "🐍";
+      if (ext === "joblib" || ext === "pkl" || ext === "pt") return "🧠";
+      if (ext === "txt") return "📦";
+      return "📄";
+    }
+
+    function findGroup(folder) {
+      return state.groups.find((g) => g.folder === folder);
+    }
+
     function renderNav() {
       const tree = $("navTree");
       const q = state.filter.trim().toLowerCase();
@@ -766,21 +1108,48 @@
           );
         });
 
-        if (matchedFiles.length === 0) continue;
+        const matchedLinks = (group.externalLinks || []).filter((l) => {
+          if (!q) return true;
+          return (
+            group.folder.toLowerCase().includes(q) ||
+            l.label.toLowerCase().includes(q) ||
+            l.url.toLowerCase().includes(q)
+          );
+        });
+
+        if (matchedFiles.length === 0 && matchedLinks.length === 0) continue;
+
+        const chooserHash = `proyecto/${group.folder}`;
+        const chooserActive = state.currentPath === chooserHash ? "active" : "";
 
         html += `<div class="group">
-          <div class="group-header">
+          <a class="group-header ${chooserActive}" href="#${encodeURI(chooserHash)}" title="Abrir cuadro de elección de ${escapeHtml(group.folder)}">
             <span>📁 ${escapeHtml(group.folder)}</span>
-            <span>${matchedFiles.length}</span>
-          </div>`;
+            <span>🎛️</span>
+          </a>`;
+
+        html += `<a class="nav-item ${chooserActive}" href="#${encodeURI(chooserHash)}">
+          <span>🎛️</span>
+          <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Cuadro de elección</span>
+          <span class="file-badge">menú</span>
+        </a>`;
+
+        for (const extLink of matchedLinks) {
+          const embedHash = `embed/${group.folder}/${extLink.id}`;
+          const isActive = state.currentPath === embedHash ? "active" : "";
+          html += `<a class="nav-item ${isActive}" href="#${encodeURI(embedHash)}" title="${escapeHtml(extLink.url)}">
+            <span>${extLink.icon || "🚀"}</span>
+            <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(extLink.label)}</span>
+            <span class="file-badge live">live</span>
+          </a>`;
+        }
 
         for (const f of matchedFiles) {
           const ext = extOf(f.path);
           const isActive = state.currentPath === f.path ? "active" : "";
           const badgeClass = ext === "html" || ext === "htm" ? "file-badge html" : "file-badge";
-          const icon = ext === "html" || ext === "htm" ? "🌐" : ext === "md" ? "📝" : ext === "ipynb" ? "📓" : ext === "py" ? "🐍" : "📄";
           html += `<a class="nav-item ${isActive}" href="#${encodeURI(f.path)}" title="${escapeHtml(f.path)}">
-            <span>${icon}</span>
+            <span>${fileIcon(f.path)}</span>
             <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(f.label)}</span>
             <span class="${badgeClass}">${escapeHtml(ext || "file")}</span>
           </a>`;
@@ -804,6 +1173,33 @@
       }
 
       tree.innerHTML = html;
+    }
+
+    function renderChoiceBar(folder) {
+      const bar = $("choiceBar");
+      const group = folder ? findGroup(folder) : null;
+      if (!group) {
+        bar.classList.remove("visible");
+        bar.innerHTML = "";
+        return;
+      }
+
+      const chooserHash = `proyecto/${group.folder}`;
+      let chips = `<a class="choice-chip ${state.currentPath === chooserHash ? "active" : ""}" href="#${encodeURI(chooserHash)}">🎛️ Cuadro de elección</a>`;
+
+      for (const extLink of group.externalLinks || []) {
+        const embedHash = `embed/${group.folder}/${extLink.id}`;
+        const active = state.currentPath === embedHash ? "active" : "";
+        chips += `<a class="choice-chip live ${active}" href="#${encodeURI(embedHash)}">${extLink.icon || "🚀"} ${escapeHtml(extLink.label)}</a>`;
+      }
+
+      for (const f of group.files) {
+        const active = state.currentPath === f.path ? "active" : "";
+        chips += `<a class="choice-chip ${active}" href="#${encodeURI(f.path)}">${fileIcon(f.path)} ${escapeHtml(f.label)}</a>`;
+      }
+
+      bar.innerHTML = chips;
+      bar.classList.add("visible");
     }
 
     function simpleMarkdownToHtml(md) {
@@ -840,21 +1236,19 @@
     }
 
     function renderOverview() {
+      renderChoiceBar(null);
       $("breadcrumb").innerHTML = "<strong>Inicio</strong> · Catálogo central de trabajos";
       $("viewerMeta").textContent = `${state.groups.length} proyecto(s) registrado(s)`;
       $("openRawBtn").href = `https://github.com/${REPO_OWNER}/${REPO_NAME}`;
 
       const cards = state.groups.map((g) => {
-        const primary = g.mainHtml || (g.files[0] && g.files[0].path) || "";
+        const chooserHref = `#${encodeURI("proyecto/" + g.folder)}`;
+        const extBtns = (g.externalLinks || [])
+          .map((l) => `<a class="btn" href="${escapeHtml(l.url)}" target="_blank" rel="noopener">${l.icon || "🚀"} ${escapeHtml(l.label)} ↗</a>`)
+          .join("");
         const htmlBtns = g.files
           .filter((f) => extOf(f.path) === "html" || extOf(f.path) === "htm")
-          .map((f) => `<a class="btn btn-primary" href="#${encodeURI(f.path)}">🌐 Ver ${escapeHtml(baseName(f.path))}</a>`)
-          .join("");
-
-        const otherLinks = g.files
-          .filter((f) => extOf(f.path) !== "html" && extOf(f.path) !== "htm")
-          .slice(0, 4)
-          .map((f) => `<a class="btn" href="#${encodeURI(f.path)}">${escapeHtml(baseName(f.path))}</a>`)
+          .map((f) => `<a class="btn" href="#${encodeURI(f.path)}">🌐 ${escapeHtml(baseName(f.path))}</a>`)
           .join("");
 
         return `<div class="card">
@@ -862,8 +1256,9 @@
           <p>${escapeHtml(g.description || "Proyecto disponible en este repositorio.")}</p>
           <div style="font-size:12px;color:var(--muted);">Carpeta: <code>${escapeHtml(g.folder)}/</code> · ${g.files.length} archivos</div>
           <div class="card-actions">
-            ${htmlBtns || (primary ? `<a class="btn btn-primary" href="#${encodeURI(primary)}">Abrir proyecto</a>` : "")}
-            ${otherLinks}
+            <a class="btn btn-primary" href="${chooserHref}">🎛️ Abrir cuadro de elección</a>
+            ${htmlBtns}
+            ${extBtns}
           </div>
         </div>`;
       }).join("");
@@ -872,13 +1267,134 @@
         <div class="notice">
           <strong>HTML Único Central (<code>index.html</code>)</strong><br />
           Todo lo que subas al repositorio <code>${REPO_OWNER}/${REPO_NAME}</code> puede abrirse y visualizarse aquí mismo sin salir de esta página.
-          Usa los enlaces del menú lateral o comparte cualquier URL con <code>#ruta/al/archivo</code> para abrirlo directamente.
+          Selecciona un proyecto para abrir su cuadro de elección con informe, código, documentación y enlaces en vivo.
         </div>
         <div class="card-grid">${cards}</div>
       </div>`;
     }
 
+    function renderProjectChooser(folder) {
+      const g = findGroup(folder);
+      if (!g) {
+        renderOverview();
+        return;
+      }
+      renderChoiceBar(folder);
+      $("breadcrumb").innerHTML = `<strong>${escapeHtml(g.folder)}</strong> · Cuadro de elección`;
+      $("viewerMeta").textContent = `${g.files.length} archivo(s)${g.externalLinks?.length ? " + app en vivo" : ""}`;
+      $("openRawBtn").href = `https://github.com/${REPO_OWNER}/${REPO_NAME}/tree/${DEFAULT_BRANCH}/${encodeURI(g.folder)}`;
+
+      const extCards = (g.externalLinks || []).map((l) => `
+        <div class="choice-card featured">
+          <div class="choice-card-top">
+            <h3>${l.icon || "🚀"} ${escapeHtml(l.label)}</h3>
+            <span class="file-badge live">Streamlit Live</span>
+          </div>
+          <p>${escapeHtml(l.description || "Aplicación web desplegada.")}</p>
+          <div style="font-size:12px;font-family:var(--mono);color:#8bf7c8;word-break:break-all;">${escapeHtml(l.url)}</div>
+          <div class="card-actions">
+            <a class="btn btn-primary" href="#${encodeURI(`embed/${g.folder}/${l.id}`)}">🖥️ Ver aquí dentro</a>
+            <a class="btn" href="${escapeHtml(l.url)}" target="_blank" rel="noopener">↗ Abrir Streamlit</a>
+          </div>
+        </div>
+      `).join("");
+
+      const fileCards = g.files.map((f) => {
+        const ext = extOf(f.path);
+        const isHtml = ext === "html" || ext === "htm";
+        const isBin = ext === "joblib" || ext === "pkl" || ext === "zip" || ext === "bin" || ext === "pt";
+        const actionLabel = isHtml
+          ? "🌐 Ver informe HTML"
+          : ext === "md"
+            ? "📝 Ver qué trae"
+            : ext === "py"
+              ? "🐍 Ver código Python"
+              : ext === "ipynb"
+                ? "📓 Ver Notebook"
+                : isBin
+                  ? "🧠 Ver / Descargar modelo"
+                  : "📄 Ver archivo";
+
+        const defaultRole = isHtml
+          ? "Documento HTML completo renderizado dentro de este portal."
+          : ext === "md"
+            ? "Resumen, estructura y detalles del proyecto."
+            : ext === "py"
+              ? "Código fuente ejecutable en Python."
+              : ext === "ipynb"
+                ? "Notebook de Jupyter con celdas y salidas."
+                : isBin
+                  ? "Artefacto binario serializado del modelo."
+                  : "Archivo incluido en la carpeta del proyecto.";
+
+        return `<div class="choice-card">
+          <div class="choice-card-top">
+            <h3>${fileIcon(f.path)} ${escapeHtml(f.label)}</h3>
+            <span class="file-badge ${isHtml ? "html" : ""}">${escapeHtml(ext || "file")}</span>
+          </div>
+          <p>${escapeHtml(f.role || defaultRole)}</p>
+          <div style="font-size:12px;font-family:var(--mono);color:var(--muted);word-break:break-all;">${escapeHtml(f.path)}</div>
+          <div class="card-actions">
+            <a class="btn btn-primary" href="#${encodeURI(f.path)}">${actionLabel}</a>
+            ${isBin
+              ? `<a class="btn" href="${encodeURI(f.path)}" download>⬇ Descargar</a>`
+              : `<a class="btn" href="${encodeURI(f.path)}" target="_blank" rel="noopener">↗ Pestaña nueva</a>`}
+          </div>
+        </div>`;
+      }).join("");
+
+      $("viewerBody").innerHTML = `<div class="content-pad">
+        <div class="hero-box">
+          <h1>📁 ${escapeHtml(g.title)}</h1>
+          <p>${escapeHtml(g.description || "")}</p>
+          <div class="hero-meta">
+            <span class="pill">Carpeta: <strong>${escapeHtml(g.folder)}/</strong></span>
+            <span class="pill">${g.files.length} archivos disponibles</span>
+            ${(g.externalLinks || []).map((l) => `<a class="pill" href="${escapeHtml(l.url)}" target="_blank" rel="noopener" style="color:#8bf7c8;border-color:rgba(46,196,134,0.45);">${l.icon || "🚀"} ${escapeHtml(l.url)} ↗</a>`).join("")}
+          </div>
+        </div>
+
+        <h2 style="margin:22px 0 6px;font-size:16px;">Elige qué deseas ver de ${escapeHtml(g.folder)}</h2>
+        <p style="margin:0;font-size:13px;color:var(--muted);">Selecciona una opción para ver lo que trae el trabajo, el informe HTML, el código fuente, el notebook o la app en Streamlit.</p>
+
+        <div class="card-grid">
+          ${extCards}
+          ${fileCards}
+        </div>
+      </div>`;
+    }
+
+    function renderExternalEmbed(folder, linkId) {
+      const g = findGroup(folder);
+      const link = g?.externalLinks?.find((l) => l.id === linkId);
+      if (!g || !link) {
+        renderProjectChooser(folder || DEFAULT_PROJECT);
+        return;
+      }
+      renderChoiceBar(folder);
+      $("breadcrumb").innerHTML = `<strong>${escapeHtml(g.folder)}</strong> / ${escapeHtml(link.label)}`;
+      $("viewerMeta").textContent = "Aplicación externa (Streamlit)";
+      $("openRawBtn").href = link.url;
+
+      $("viewerBody").innerHTML = `
+        <div class="embed-banner">
+          <div>
+            <strong>${link.icon || "🚀"} ${escapeHtml(link.label)}:</strong>
+            <a href="${escapeHtml(link.url)}" target="_blank" rel="noopener">${escapeHtml(link.url)}</a>
+            <span style="color:var(--muted);margin-left:6px;">(Si no carga embebida por políticas de Streamlit, ábrela en pestaña nueva)</span>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a class="btn" href="#${encodeURI("proyecto/" + g.folder)}">🎛️ Volver al cuadro de elección</a>
+            <a class="btn btn-primary" href="${escapeHtml(link.url)}" target="_blank" rel="noopener">↗ Abrir Streamlit en pestaña nueva</a>
+          </div>
+        </div>
+        <iframe class="doc-frame" style="flex:1;min-height:0;" src="${escapeHtml(link.embedUrl || link.url)}" title="${escapeHtml(link.label)}"></iframe>
+      `;
+    }
+
     async function renderFile(path) {
+      const folder = path.includes("/") ? path.split("/")[0] : null;
+      renderChoiceBar(folder);
       $("breadcrumb").innerHTML = `<strong>${escapeHtml(path)}</strong>`;
       $("openRawBtn").href = encodeURI(path);
       const ext = extOf(path);
@@ -886,7 +1402,7 @@
 
       if (ext === "html" || ext === "htm") {
         $("viewerMeta").textContent = "Documento HTML embebido";
-        body.innerHTML = `<iframe class="doc-frame" src="${encodeURI(path)}" title="${escapeHtml(path)}"></iframe>`;
+        body.innerHTML = `<iframe class="doc-frame" style="flex:1;min-height:0;" src="${encodeURI(path)}" title="${escapeHtml(path)}"></iframe>`;
         return;
       }
 
@@ -895,9 +1411,10 @@
         body.innerHTML = `<div class="content-pad">
           <div class="notice">
             <strong>Archivo binario:</strong> <code>${escapeHtml(path)}</code><br />
-            Este archivo es un artefacto serializado (${escapeHtml(ext.toUpperCase())}) y no es texto legible en navegador.
-            <div style="margin-top:12px;">
+            Este archivo es un artefacto serializado (${escapeHtml(ext.toUpperCase())}) utilizado por <code>dss_auditoria.py</code> y no es texto legible en navegador.
+            <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
               <a class="btn btn-primary" href="${encodeURI(path)}" download>⬇ Descargar ${escapeHtml(baseName(path))}</a>
+              ${folder ? `<a class="btn" href="#${encodeURI("proyecto/" + folder)}">🎛️ Volver al cuadro de elección</a>` : ""}
             </div>
           </div>
         </div>`;
@@ -907,80 +1424,90 @@
       $("viewerMeta").textContent = "Cargando archivo...";
       body.innerHTML = `<div class="content-pad"><div class="notice">Cargando <code>${escapeHtml(path)}</code>...</div></div>`;
 
+      let text = null;
+      let usedFallback = false;
       try {
         const res = await fetch(encodeURI(path));
         if (!res.ok) throw new Error("HTTP " + res.status);
-        const text = await res.text();
-
-        if (ext === "md") {
-          $("viewerMeta").textContent = "Markdown";
-          body.innerHTML = `<div class="content-pad"><div class="md-view">${simpleMarkdownToHtml(text)}</div></div>`;
-          return;
-        }
-
-        if (ext === "ipynb") {
-          $("viewerMeta").textContent = "Jupyter Notebook";
-          const nb = JSON.parse(text);
-          const cellsHtml = (nb.cells || []).map((cell, idx) => {
-            const src = Array.isArray(cell.source) ? cell.source.join("") : (cell.source || "");
-            if (cell.cell_type === "markdown") {
-              return `<div class="nb-cell">
-                <div class="nb-cell-head">Markdown [${idx + 1}]</div>
-                <div class="nb-cell-body md-view" style="border:none;padding:14px 18px;">${simpleMarkdownToHtml(src)}</div>
-              </div>`;
-            }
-            const outputs = (cell.outputs || []).map((o) => {
-              if (o.data && o.data["image/png"]) {
-                return `<img src="data:image/png;base64,${o.data["image/png"]}" alt="Salida gráfica" />`;
-              }
-              const txt = o.text ? (Array.isArray(o.text) ? o.text.join("") : o.text)
-                : (o.data && o.data["text/plain"] ? (Array.isArray(o.data["text/plain"]) ? o.data["text/plain"].join("") : o.data["text/plain"]) : "");
-              return txt ? `<pre>${escapeHtml(txt)}</pre>` : "";
-            }).filter(Boolean).join("");
-
-            return `<div class="nb-cell">
-              <div class="nb-cell-head">Código [${cell.execution_count ?? idx + 1}]</div>
-              <div class="nb-cell-body"><pre>${escapeHtml(src)}</pre></div>
-              ${outputs ? `<div class="nb-output">${outputs}</div>` : ""}
-            </div>`;
-          }).join("");
-
-          body.innerHTML = `<div class="content-pad">${cellsHtml}</div>`;
-          return;
-        }
-
-        $("viewerMeta").textContent = `Archivo ${ext ? ext.toUpperCase() : "texto"} · ${text.split("\n").length} líneas`;
-        body.innerHTML = `<div class="content-pad">
-          <div class="code-box">
-            <div class="code-box-head">
-              <span>${escapeHtml(path)}</span>
-              <button class="btn" id="copyCodeBtn" style="padding:4px 9px;">📋 Copiar</button>
-            </div>
-            <pre>${escapeHtml(text)}</pre>
-          </div>
-        </div>`;
-        $("copyCodeBtn").onclick = () => {
-          navigator.clipboard?.writeText(text).then(() => showToast("Código copiado al portapapeles"));
-        };
+        text = await res.text();
       } catch (err) {
-        $("viewerMeta").textContent = "Vista directa limitada";
-        body.innerHTML = `<div class="content-pad">
-          <div class="notice">
-            No se pudo leer <code>${escapeHtml(path)}</code> directamente en el navegador (${escapeHtml(err.message)}).<br />
-            Si abriste <code>index.html</code> con doble clic (<code>file://</code>), los navegadores restringen la lectura de archivos <code>.py</code>/<code>.md</code>/<code>.ipynb</code> por CORS local; al publicarlo en <strong>GitHub Pages</strong> o abrirlo con un servidor local funcionará automáticamente.
-            <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
-              <a class="btn btn-primary" href="${encodeURI(path)}" target="_blank" rel="noopener">↗ Abrir archivo directamente</a>
-              <a class="btn" href="#${encodeURI(DEFAULT_ENTRY)}">🌐 Ver informe HTML principal</a>
+        if (Object.prototype.hasOwnProperty.call(LOCAL_TEXT_FALLBACK, path)) {
+          text = LOCAL_TEXT_FALLBACK[path];
+          usedFallback = true;
+        } else {
+          $("viewerMeta").textContent = "Vista directa limitada";
+          body.innerHTML = `<div class="content-pad">
+            <div class="notice">
+              No se pudo leer <code>${escapeHtml(path)}</code> directamente en el navegador (${escapeHtml(err.message)}).<br />
+              Si abriste <code>index.html</code> con doble clic (<code>file://</code>), los navegadores restringen la lectura de archivos <code>.ipynb</code> por CORS local; al abrirlo desde <strong>GitHub Pages</strong> o con un servidor local funcionará automáticamente.
+              <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                <a class="btn btn-primary" href="${encodeURI(path)}" target="_blank" rel="noopener">↗ Abrir archivo directamente</a>
+                <a class="btn" href="#${encodeURI(DEFAULT_ENTRY)}">🌐 Ver informe HTML principal</a>
+              </div>
             </div>
-          </div>
-        </div>`;
+          </div>`;
+          return;
+        }
       }
+
+      if (ext === "md") {
+        $("viewerMeta").textContent = usedFallback ? "Markdown (copia local integrada)" : "Markdown";
+        body.innerHTML = `<div class="content-pad"><div class="md-view">${simpleMarkdownToHtml(text)}</div></div>`;
+        return;
+      }
+
+      if (ext === "ipynb") {
+        $("viewerMeta").textContent = "Jupyter Notebook";
+        const nb = JSON.parse(text);
+        const cellsHtml = (nb.cells || []).map((cell, idx) => {
+          const src = Array.isArray(cell.source) ? cell.source.join("") : (cell.source || "");
+          if (cell.cell_type === "markdown") {
+            return `<div class="nb-cell">
+              <div class="nb-cell-head">Markdown [${idx + 1}]</div>
+              <div class="nb-cell-body md-view" style="border:none;padding:14px 18px;">${simpleMarkdownToHtml(src)}</div>
+            </div>`;
+          }
+          const outputs = (cell.outputs || []).map((o) => {
+            if (o.data && o.data["image/png"]) {
+              return `<img src="data:image/png;base64,${o.data["image/png"]}" alt="Salida gráfica" />`;
+            }
+            const txt = o.text ? (Array.isArray(o.text) ? o.text.join("") : o.text)
+              : (o.data && o.data["text/plain"] ? (Array.isArray(o.data["text/plain"]) ? o.data["text/plain"].join("") : o.data["text/plain"]) : "");
+            return txt ? `<pre>${escapeHtml(txt)}</pre>` : "";
+          }).filter(Boolean).join("");
+
+          return `<div class="nb-cell">
+            <div class="nb-cell-head">Código [${cell.execution_count ?? idx + 1}]</div>
+            <div class="nb-cell-body"><pre>${escapeHtml(src)}</pre></div>
+            ${outputs ? `<div class="nb-output">${outputs}</div>` : ""}
+          </div>`;
+        }).join("");
+
+        body.innerHTML = `<div class="content-pad">${cellsHtml}</div>`;
+        return;
+      }
+
+      $("viewerMeta").textContent = `Archivo ${ext ? ext.toUpperCase() : "texto"} · ${text.split("\n").length} líneas${usedFallback ? " (copia local)" : ""}`;
+      body.innerHTML = `<div class="content-pad">
+        <div class="code-box">
+          <div class="code-box-head">
+            <span>${escapeHtml(path)}</span>
+            <button class="btn" id="copyCodeBtn" style="padding:4px 9px;">📋 Copiar</button>
+          </div>
+          <pre>${escapeHtml(text)}</pre>
+        </div>
+      </div>`;
+      $("copyCodeBtn").onclick = () => {
+        navigator.clipboard?.writeText(text).then(() => showToast("Código copiado al portapapeles"));
+      };
     }
 
     function navigateFromHash() {
       const rawHash = decodeURI(location.hash.replace(/^#/, ""));
-      if (!rawHash || rawHash === "inicio") {
-        state.currentPath = rawHash === "inicio" ? "__inicio__" : DEFAULT_ENTRY;
+      if (!rawHash) {
+        state.currentPath = `proyecto/${DEFAULT_PROJECT}`;
+      } else if (rawHash === "inicio") {
+        state.currentPath = "__inicio__";
       } else {
         state.currentPath = rawHash;
       }
@@ -988,6 +1515,14 @@
 
       if (state.currentPath === "__inicio__") {
         renderOverview();
+      } else if (state.currentPath.startsWith("proyecto/")) {
+        renderProjectChooser(state.currentPath.slice("proyecto/".length));
+      } else if (state.currentPath.startsWith("embed/")) {
+        const rest = state.currentPath.slice("embed/".length);
+        const slash = rest.indexOf("/");
+        const folder = slash === -1 ? rest : rest.slice(0, slash);
+        const linkId = slash === -1 ? "" : rest.slice(slash + 1);
+        renderExternalEmbed(folder, linkId);
       } else {
         renderFile(state.currentPath);
       }
