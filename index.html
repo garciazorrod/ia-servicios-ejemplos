@@ -3,25 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ia-servicios-ejemplos · Portal Central</title>
+  <title>Ciencia de Datos &amp; IA · Hub Central de Proyectos</title>
   <style>
     :root {
-      --bg: #0b1020;
-      --surface: #121a2f;
-      --surface-2: #18223d;
-      --border: #263354;
-      --text: #e6ecff;
-      --muted: #98a6cc;
-      --accent: #5b8cff;
-      --accent-hover: #7aa3ff;
-      --accent-soft: rgba(91, 140, 255, 0.14);
-      --green: #2ec486;
-      --amber: #f5b942;
-      --sidebar-w: 310px;
-      --topbar-h: 58px;
-      --radius: 10px;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --muted: #64748b;
+      --blue: #2563eb;
+      --blue-dark: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --blue-border: #bfdbfe;
+      --amber-soft: #fef3c7;
+      --amber-text: #b45309;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --violet-soft: #f5f3ff;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.07);
+      --radius: 16px;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-      --sans: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, sans-serif;
+      --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, sans-serif;
     }
 
     * { box-sizing: border-box; }
@@ -29,442 +35,602 @@
     html, body {
       margin: 0;
       padding: 0;
-      height: 100%;
+      min-height: 100%;
       background: var(--bg);
       color: var(--text);
       font-family: var(--sans);
-      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
-    a { color: var(--accent-hover); text-decoration: none; }
+    a { color: var(--blue); text-decoration: none; }
     a:hover { text-decoration: underline; }
 
-    /* Topbar */
+    /* Top Sticky Navbar */
     .topbar {
-      height: var(--topbar-h);
-      background: var(--surface);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 10px 20px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      padding: 0 16px;
-      gap: 12px;
-      position: relative;
-      z-index: 30;
+      gap: 16px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
-      min-width: 0;
+      gap: 12px;
+      flex-shrink: 0;
+      text-decoration: none;
+      color: var(--text);
     }
 
-    .menu-btn {
-      display: none;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 8px;
-      padding: 6px 10px;
-      cursor: pointer;
-      font-size: 16px;
-    }
+    .brand:hover { text-decoration: none; }
 
     .logo-badge {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, #4f7cff, #7b5cff);
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #fff;
       display: grid;
       place-items: center;
       font-weight: 800;
-      font-size: 14px;
-      color: #fff;
-      flex-shrink: 0;
-    }
-
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
     }
 
     .brand-title {
       font-size: 14px;
-      font-weight: 700;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--text);
     }
 
     .brand-sub {
-      font-size: 11px;
+      font-size: 11.5px;
       color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      line-height: 1.25;
     }
 
-    .topbar-actions {
+    /* Center Horizontal Tabs */
+    .nav-tabs {
+      flex: 1;
       display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .btn {
-      display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 7px 11px;
-      font-size: 12px;
+      overflow-x: auto;
+      padding: 4px 2px;
+      scrollbar-width: thin;
+    }
+
+    .nav-tabs::-webkit-scrollbar {
+      height: 5px;
+    }
+    .nav-tabs::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 999px;
+    }
+
+    .nav-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
       font-weight: 600;
-      cursor: pointer;
-      transition: background 0.15s, border-color 0.15s;
+      color: #475569;
+      background: transparent;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      transition: all 0.15s ease;
       text-decoration: none;
+    }
+
+    .nav-tab:hover {
+      background: var(--surface-soft);
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-tab.active {
+      background: var(--blue-soft);
+      color: var(--blue);
+      border-color: var(--blue-border);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .repo-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #0f172a;
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.15s ease;
       white-space: nowrap;
     }
 
-    .btn:hover {
-      background: #1f2b4d;
-      border-color: #3a4d7d;
+    .repo-btn:hover {
+      background: #1e293b;
       text-decoration: none;
     }
 
-    .btn-primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
+    /* Main Container */
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 26px 20px 48px;
     }
 
-    .btn-primary:hover {
-      background: var(--accent-hover);
-      border-color: var(--accent-hover);
-    }
-
-    /* Layout */
-    .layout {
-      display: flex;
-      height: calc(100% - var(--topbar-h));
+    /* Hero Banner */
+    .hero {
+      background: radial-gradient(circle at 88% 20%, rgba(59, 130, 246, 0.35), transparent 45%),
+                  linear-gradient(135deg, #091128 0%, #0f2559 55%, #163d8d 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 34px 36px;
+      box-shadow: 0 14px 34px rgba(15, 23, 42, 0.16);
       position: relative;
-    }
-
-    .sidebar {
-      width: var(--sidebar-w);
-      background: var(--surface);
-      border-right: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      flex-shrink: 0;
       overflow: hidden;
-      z-index: 20;
     }
 
-    .sidebar-controls {
-      padding: 12px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .search-input {
-      width: 100%;
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 13px;
-      outline: none;
-    }
-
-    .search-input:focus {
-      border-color: var(--accent);
-    }
-
-    .sync-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 11px;
-      color: var(--muted);
-      gap: 8px;
-    }
-
-    .pill {
+    .hero-pill {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 2px 8px;
+      gap: 7px;
+      padding: 5px 12px;
       border-radius: 999px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--amber);
-    }
-
-    .dot.live { background: var(--green); }
-
-    .tree {
-      flex: 1;
-      overflow-y: auto;
-      padding: 10px 8px 20px;
-    }
-
-    .nav-item {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 10px;
-      border-radius: 8px;
-      color: var(--text);
-      font-size: 13px;
-      cursor: pointer;
-      transition: background 0.12s;
-      text-decoration: none;
-      margin-bottom: 2px;
-    }
-
-    .nav-item:hover {
-      background: var(--surface-2);
-      text-decoration: none;
-    }
-
-    .nav-item.active {
-      background: var(--accent-soft);
-      color: #fff;
-      border: 1px solid rgba(91, 140, 255, 0.35);
-    }
-
-    .group {
-      margin-top: 10px;
-    }
-
-    .group-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 6px 10px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       font-size: 11px;
       font-weight: 700;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--muted);
-      border-radius: 7px;
-      text-decoration: none;
+      color: #dbeafe;
+      margin-bottom: 14px;
     }
 
-    a.group-header:hover {
-      background: var(--surface-2);
-      color: var(--text);
-      text-decoration: none;
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 3.2vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
     }
 
-    a.group-header.active {
-      color: #fff;
-      background: var(--accent-soft);
-    }
-
-    .file-badge.live {
-      color: #6ef3ba;
-      border-color: rgba(46, 196, 134, 0.45);
-      background: rgba(46, 196, 134, 0.12);
-    }
-
-    .file-badge {
-      margin-left: auto;
-      font-size: 10px;
-      font-family: var(--mono);
-      padding: 2px 6px;
-      border-radius: 6px;
-      background: var(--bg);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      flex-shrink: 0;
-    }
-
-    .file-badge.html {
-      color: #82b1ff;
-      border-color: rgba(91, 140, 255, 0.4);
-      background: rgba(91, 140, 255, 0.1);
-    }
-
-    /* Main Viewer */
-    .main {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-      background: var(--bg);
-    }
-
-    .viewer-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 16px;
-      background: #0f162a;
-      border-bottom: 1px solid var(--border);
-      gap: 10px;
-      min-height: 42px;
-    }
-
-    .breadcrumb {
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .breadcrumb strong { color: var(--text); }
-
-    .viewer-body {
-      flex: 1;
-      position: relative;
-      overflow: auto;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .choice-bar {
-      display: none;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 14px;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      overflow-x: auto;
-      flex-shrink: 0;
-    }
-
-    .choice-bar.visible {
-      display: flex;
-    }
-
-    .choice-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 11px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 12px;
-      font-weight: 600;
-      white-space: nowrap;
-      text-decoration: none;
-      transition: background 0.15s, border-color 0.15s;
-    }
-
-    .choice-chip:hover {
-      background: #233158;
-      border-color: #465d94;
-      text-decoration: none;
-    }
-
-    .choice-chip.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-
-    .choice-chip.live {
-      border-color: rgba(46, 196, 134, 0.5);
-      color: #8bf7c8;
-    }
-
-    .choice-chip.live.active {
-      background: var(--green);
-      border-color: var(--green);
-      color: #072217;
-    }
-
-    .hero-box {
-      background: linear-gradient(135deg, rgba(79, 124, 255, 0.14), rgba(46, 196, 134, 0.08));
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .hero-box h1 {
+    .hero p {
       margin: 0;
-      font-size: 21px;
-    }
-
-    .hero-box p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.55;
+      max-width: 820px;
+      font-size: 15px;
+      line-height: 1.6;
+      color: #cbd5e1;
     }
 
     .hero-meta {
       display: flex;
       flex-wrap: wrap;
+      gap: 18px 26px;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+
+    .hero-meta strong {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    /* 4 KPI Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .kpi-icon.blue { background: #eff6ff; color: #2563eb; }
+    .kpi-icon.cyan { background: #ecfeff; color: #0891b2; }
+    .kpi-icon.violet { background: #f5f3ff; color: #7c3aed; }
+    .kpi-icon.emerald { background: #ecfdf5; color: #059669; }
+
+    .kpi-value {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--text);
+    }
+
+    .kpi-label {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    /* Section Header */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 28px 0 16px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 20px;
+      font-weight: 800;
+      margin: 0;
+      color: var(--text);
+    }
+
+    .sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #f59e0b;
+    }
+
+    .dot.live { background: #10b981; }
+
+    /* Project Cards Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 18px;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: box-shadow 0.18s ease, transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .project-card:hover {
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .tag-pill.blue { background: var(--blue-soft); color: var(--blue); }
+    .tag-pill.amber { background: var(--amber-soft); color: var(--amber-text); }
+    .tag-pill.emerald { background: var(--emerald-soft); color: var(--emerald); }
+
+    .project-card h3 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .project-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
       gap: 8px;
-      margin-top: 4px;
+      margin-top: auto;
+      padding-top: 8px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.14s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--surface-soft);
+      border-color: var(--border-strong);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-dark);
+      border-color: var(--blue-dark);
+      color: #ffffff;
+    }
+
+    .btn-live {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+      color: #047857;
+    }
+
+    .btn-live:hover {
+      background: #d1fae5;
+      border-color: #6ee7b7;
+    }
+
+    /* Sub-navigation / Cuadro de Elección Bar */
+    .subbar-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .subbar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .breadcrumb {
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .breadcrumb strong { color: var(--text); }
+
+    .choice-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .choice-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: #334155;
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      text-decoration: none;
+      transition: all 0.14s ease;
+    }
+
+    .choice-pill:hover {
+      background: #e2e8f0;
+      text-decoration: none;
+    }
+
+    .choice-pill.active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #ffffff;
+    }
+
+    .choice-pill.live {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+      color: #047857;
+    }
+
+    .choice-pill.live.active {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #ffffff;
+    }
+
+    /* Cuadro de Elección Grid inside a project */
+    .chooser-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+      margin-top: 18px;
     }
 
     .choice-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      transition: border-color 0.15s, transform 0.12s;
+      gap: 10px;
+      transition: all 0.15s ease;
     }
 
     .choice-card:hover {
-      border-color: #4a63a0;
-      transform: translateY(-1px);
+      border-color: var(--blue-border);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
     }
 
     .choice-card.featured {
-      border-color: rgba(46, 196, 134, 0.55);
-      background: linear-gradient(180deg, rgba(46, 196, 134, 0.08), var(--surface));
+      border-color: var(--emerald-border);
+      background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 42%);
     }
 
-    .choice-card-top {
+    .choice-card.primary-doc {
+      border-color: var(--blue-border);
+      background: linear-gradient(180deg, #eff6ff 0%, #ffffff 42%);
+    }
+
+    .choice-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
     }
 
-    .choice-card h3 {
+    .choice-head h3 {
       margin: 0;
-      font-size: 15px;
+      font-size: 16px;
+      font-weight: 800;
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
+    }
+
+    .ext-badge {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: #475569;
+      border: 1px solid var(--border);
+      text-transform: uppercase;
+    }
+
+    .ext-badge.live {
+      background: var(--emerald-soft);
+      color: #047857;
+      border-color: var(--emerald-border);
+    }
+
+    .ext-badge.html {
+      background: var(--blue-soft);
+      color: var(--blue);
+      border-color: var(--blue-border);
     }
 
     .choice-card p {
       margin: 0;
-      font-size: 13px;
+      font-size: 13.5px;
       color: var(--muted);
-      line-height: 1.45;
+      line-height: 1.5;
+    }
+
+    .path-code {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: #475569;
+      background: var(--surface-soft);
+      padding: 5px 9px;
+      border-radius: 8px;
+      word-break: break-all;
+    }
+
+    /* Viewer Panel */
+    .viewer-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    iframe.doc-frame {
+      width: 100%;
+      height: 78vh;
+      min-height: 540px;
+      border: none;
+      display: block;
+      background: #ffffff;
     }
 
     .embed-banner {
@@ -473,69 +639,18 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 10px;
-      padding: 10px 16px;
-      background: rgba(46, 196, 134, 0.1);
-      border-bottom: 1px solid rgba(46, 196, 134, 0.35);
+      padding: 12px 18px;
+      background: var(--emerald-soft);
+      border-bottom: 1px solid var(--emerald-border);
       font-size: 13px;
-    }
-
-    iframe.doc-frame {
-      width: 100%;
-      height: 100%;
-      border: none;
-      background: #fff;
-      display: block;
-    }
-
-    .content-pad {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 24px;
-    }
-
-    .card-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 16px;
-      margin-top: 18px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .card h3 {
-      margin: 0;
-      font-size: 16px;
-    }
-
-    .card p {
-      margin: 0;
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-
-    .card-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: auto;
-      padding-top: 6px;
+      color: #065f46;
     }
 
     .md-view {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px 28px;
-      line-height: 1.65;
+      padding: 28px 32px;
+      line-height: 1.7;
+      font-size: 15px;
+      color: var(--text);
     }
 
     .md-view h1, .md-view h2, .md-view h3 {
@@ -549,138 +664,132 @@
 
     .md-view code {
       font-family: var(--mono);
-      background: var(--bg);
+      background: var(--surface-soft);
       padding: 2px 6px;
-      border-radius: 5px;
-      font-size: 0.9em;
+      border-radius: 6px;
+      font-size: 0.88em;
+      color: #0f172a;
     }
 
     .md-view pre {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 14px;
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 10px;
+      padding: 14px 16px;
       overflow-x: auto;
       font-family: var(--mono);
       font-size: 13px;
-      line-height: 1.5;
     }
 
     .md-view table {
       width: 100%;
       border-collapse: collapse;
       margin: 14px 0;
-      font-size: 13px;
+      font-size: 13.5px;
     }
 
     .md-view th, .md-view td {
       border: 1px solid var(--border);
-      padding: 8px 10px;
+      padding: 9px 12px;
       text-align: left;
     }
 
-    .md-view th {
-      background: var(--surface-2);
-    }
+    .md-view th { background: var(--surface-soft); }
 
-    .code-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-    }
-
-    .code-box-head {
+    .code-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 10px 14px;
-      background: var(--surface-2);
+      padding: 11px 16px;
+      background: var(--surface-soft);
       border-bottom: 1px solid var(--border);
       font-family: var(--mono);
-      font-size: 12px;
+      font-size: 12.5px;
+      font-weight: 600;
     }
 
-    .code-box pre {
+    .code-pre {
       margin: 0;
-      padding: 16px;
+      padding: 18px 20px;
+      background: #0f172a;
+      color: #e2e8f0;
       overflow-x: auto;
       font-family: var(--mono);
       font-size: 13px;
       line-height: 1.55;
-      color: #dbe6ff;
+    }
+
+    .nb-wrap {
+      padding: 20px;
+      background: var(--surface-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
     }
 
     .nb-cell {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      margin-bottom: 14px;
+      border-radius: 12px;
       overflow: hidden;
     }
 
     .nb-cell-head {
-      padding: 6px 12px;
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--muted);
-      background: var(--surface-2);
+      padding: 7px 14px;
+      background: #f8fafc;
       border-bottom: 1px solid var(--border);
-    }
-
-    .nb-cell-body {
-      padding: 14px 18px;
-      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
     }
 
     .nb-cell-body pre {
       margin: 0;
+      padding: 14px 16px;
+      background: #0f172a;
+      color: #e2e8f0;
       font-family: var(--mono);
       font-size: 13px;
-      line-height: 1.5;
+      overflow-x: auto;
     }
 
     .nb-output {
+      padding: 12px 16px;
       border-top: 1px dashed var(--border);
-      padding: 12px 18px;
-      background: #0d1326;
+      background: #ffffff;
       font-family: var(--mono);
-      font-size: 12px;
+      font-size: 12.5px;
       overflow-x: auto;
     }
 
     .nb-output img {
       max-width: 100%;
-      background: #fff;
-      border-radius: 6px;
       margin-top: 6px;
+      border-radius: 8px;
     }
 
-    .notice {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--accent);
-      border-radius: var(--radius);
-      padding: 16px 18px;
+    .notice-box {
+      padding: 22px 24px;
       line-height: 1.6;
       font-size: 14px;
     }
 
     .toast {
       position: fixed;
-      right: 18px;
-      bottom: 18px;
-      background: #1b2747;
-      color: #fff;
-      border: 1px solid var(--accent);
-      border-radius: 8px;
-      padding: 10px 14px;
+      right: 20px;
+      bottom: 20px;
+      background: #0f172a;
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 10px 15px;
       font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
       opacity: 0;
       transform: translateY(8px);
       transition: all 0.2s ease;
       pointer-events: none;
-      z-index: 50;
+      z-index: 60;
     }
 
     .toast.show {
@@ -688,96 +797,78 @@
       transform: translateY(0);
     }
 
-    @media (max-width: 860px) {
-      .menu-btn { display: inline-flex; }
-      .sidebar {
-        position: fixed;
-        top: var(--topbar-h);
-        left: 0;
-        bottom: 0;
-        transform: translateX(-100%);
-        transition: transform 0.2s ease;
-      }
-      .sidebar.open {
-        transform: translateX(0);
-      }
-      .hide-sm { display: none; }
+    @media (max-width: 960px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .topbar-inner { flex-wrap: wrap; }
+      .nav-tabs { order: 3; width: 100%; }
+    }
+
+    @media (max-width: 600px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .hero { padding: 24px 20px; }
+      .hide-xs { display: none; }
     }
   </style>
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">
-      <button class="menu-btn" id="menuBtn" title="Mostrar menú">☰</button>
-      <div class="logo-badge">IA</div>
-      <div class="brand-text">
-        <div class="brand-title">ia-servicios-ejemplos</div>
-        <div class="brand-sub">Portal HTML central · Todos los proyectos en una sola vista</div>
+    <div class="topbar-inner">
+      <a class="brand" href="#inicio">
+        <div class="logo-badge">IA</div>
+        <div>
+          <div class="brand-title">Ciencia de Datos &amp; IA</div>
+          <div class="brand-sub">UPTC — Trabajos y Proyectos Académicos</div>
+        </div>
+      </a>
+
+      <nav class="nav-tabs" id="topTabs" aria-label="Navegación de proyectos"></nav>
+
+      <div class="topbar-right">
+        <a class="repo-btn" href="https://github.com/garciazorrod/ia-servicios-ejemplos" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+          </svg>
+          <span>GitHub Repo</span>
+        </a>
       </div>
-    </div>
-    <div class="topbar-actions">
-      <button class="btn" id="copyLinkBtn" title="Copiar enlace directo a la vista actual">🔗 <span class="hide-sm">Copiar enlace</span></button>
-      <a class="btn" id="openRawBtn" href="#" target="_blank" rel="noopener">↗ <span class="hide-sm">Abrir archivo</span></a>
-      <a class="btn btn-primary" href="https://github.com/garciazorrod/ia-servicios-ejemplos" target="_blank" rel="noopener">GitHub</a>
     </div>
   </header>
 
-  <div class="layout">
-    <aside class="sidebar" id="sidebar">
-      <div class="sidebar-controls">
-        <input class="search-input" id="searchInput" type="search" placeholder="Filtrar proyectos o archivos..." />
-        <div class="sync-row">
-          <span class="pill"><span class="dot" id="syncDot"></span><span id="syncText">Catálogo local</span></span>
-          <button class="btn" id="refreshBtn" style="padding: 3px 8px; font-size: 11px;">↻ Actualizar</button>
-        </div>
-      </div>
-      <nav class="tree" id="navTree"></nav>
-    </aside>
-
-    <main class="main">
-      <div class="viewer-bar">
-        <div class="breadcrumb" id="breadcrumb">Cargando...</div>
-        <div id="viewerMeta" style="font-size: 12px; color: var(--muted);"></div>
-      </div>
-      <div class="choice-bar" id="choiceBar"></div>
-      <div class="viewer-body" id="viewerBody"></div>
-    </main>
-  </div>
-
+  <main class="container" id="appRoot"></main>
   <div class="toast" id="toast"></div>
 
   <script>
     const REPO_OWNER = "garciazorrod";
     const REPO_NAME = "ia-servicios-ejemplos";
     const DEFAULT_BRANCH = "main";
-    const DEFAULT_PROJECT = "ProyectoIAGrupo2";
-    const DEFAULT_ENTRY = "ProyectoIAGrupo2/Proyecto_Grupo2_Auditoria.html";
 
-    // Registro base: garantiza funcionamiento sin conexión o en modo local (file://).
-    // Cualquier archivo nuevo subido a GitHub también se descubre automáticamente vía API.
     const STATIC_PROJECTS = [
       {
         folder: "ProyectoIAGrupo2",
-        title: "Proyecto Grupo 2 · Auditoría y Riesgo",
-        description: "Gobierno de Datos, Auditoría y Bloqueo Preventivo de Órdenes (MongoDB Atlas + Isolation Forest + LOF + DBSCAN).",
+        tabLabel: "Proyecto Grupo 2: Auditoría",
+        badge: "PYTHON • MONGODB ATLAS • STREAMLIT • ML",
+        badgeStyle: "blue",
+        title: "Proyecto Grupo 2: Auditoría y Bloqueo Preventivo de Órdenes",
+        description: "Gobierno de Datos, calidad y detección de anomalías con aprendizaje no supervisado (Isolation Forest + LOF + DBSCAN) sobre la base ecommerce_taller en MongoDB Atlas.",
         mainHtml: "ProyectoIAGrupo2/Proyecto_Grupo2_Auditoria.html",
         externalLinks: [
           {
             id: "streamlit",
-            label: "App en vivo (Streamlit)",
-            description: "Consola interactiva de control y semáforo de riesgo desplegada en Streamlit Community Cloud.",
+            label: "App en Vivo (Streamlit)",
+            description: "Consola de Control y Semáforo de Riesgo desplegada en Streamlit Community Cloud para evaluar órdenes en tiempo real.",
             url: "https://proyectoterminado.streamlit.app/",
             embedUrl: "https://proyectoterminado.streamlit.app/?embed=true",
             icon: "🚀"
           }
         ],
         files: [
-          { path: "ProyectoIAGrupo2/Proyecto_Grupo2_Auditoria.html", label: "Informe HTML (Notebook)", role: "Ver análisis completo, gráficos, semáforo e impacto en HTML." },
-          { path: "ProyectoIAGrupo2/README.md", label: "Qué trae (README)", role: "Resumen del proyecto, integrantes, estructura y decisiones soportadas." },
-          { path: "ProyectoIAGrupo2/dss_auditoria.py", label: "Código App (dss_auditoria.py)", role: "Código fuente Python de la consola Streamlit y reglas de riesgo." },
-          { path: "ProyectoIAGrupo2/Proyecto_Grupo2_Auditoria.ipynb", label: "Notebook (.ipynb)", role: "Celdas ejecutadas, pipeline de MongoDB y entrenamiento." },
-          { path: "ProyectoIAGrupo2/requirements.txt", label: "Dependencias (requirements.txt)", role: "Lista de librerías necesarias para ejecutar el proyecto." },
-          { path: "ProyectoIAGrupo2/modelo_auditoria.joblib", label: "Modelo entrenado (.joblib)", role: "Artefacto serializado (4.29 MB) que carga la aplicación Streamlit." }
+          { path: "ProyectoIAGrupo2/Proyecto_Grupo2_Auditoria.html", label: "Informe HTML (Notebook)", role: "Visualizador completo con el análisis, pipeline, gráficas de anomalías, semáforo e impacto financiero." },
+          { path: "ProyectoIAGrupo2/README.md", label: "Qué trae (README)", role: "Resumen ejecutivo, integrante, tabla de archivos incluidos y decisiones de negocio soportadas." },
+          { path: "ProyectoIAGrupo2/dss_auditoria.py", label: "Código App (dss_auditoria.py)", role: "Código fuente en Python de la consola interactiva de Streamlit y reglas de cuarentena." },
+          { path: "ProyectoIAGrupo2/Proyecto_Grupo2_Auditoria.ipynb", label: "Notebook (.ipynb)", role: "Cuaderno Jupyter original con celdas, pipeline en MongoDB Atlas y entrenamiento." },
+          { path: "ProyectoIAGrupo2/requirements.txt", label: "Dependencias (requirements.txt)", role: "Versiones de librerías Python necesarias para ejecutar la aplicación." },
+          { path: "ProyectoIAGrupo2/modelo_auditoria.joblib", label: "Modelo Entrenado (.joblib)", role: "Artefacto serializado (~4.3 MB) con Isolation Forest, LOF, scaler y referencias." }
         ]
       }
     ];
@@ -786,7 +877,7 @@
       { path: "README.md", label: "README Principal" }
     ];
 
-    // Respaldo para apertura local con doble clic (file://) cuando fetch() está bloqueado por CORS.
+    // Respaldo integrado para poder ver README y código incluso al abrir index.html con doble clic (file://).
     const LOCAL_TEXT_FALLBACK = {
       "ProyectoIAGrupo2/README.md": `# Grupo 2 · Gobierno de Datos, Auditoría y Bloqueo Preventivo de Órdenes
 
@@ -809,7 +900,7 @@ Proyecto de toma de decisiones con aprendizaje no supervisado sobre la base \`ec
 2. Canales y métodos de pago con doble validación.
 3. Reglas de cuarentena de datos antes de reportes financieros.`,
       "ProyectoIAGrupo2/requirements.txt": `pymongo==4.20.2\ndnspython\npandas==3.1.2\nnumpy==2.5.5\nscikit-learn==1.9.1\njoblib==1.6.0`,
-      "ProyectoIAGrupo2/dss_auditoria.py": `\"\"\"Consola de Control y Semáforo de Riesgo · Grupo 2 · ecommerce_taller\"\"\"
+      "ProyectoIAGrupo2/dss_auditoria.py": `"""Consola de Control y Semáforo de Riesgo · Grupo 2 · ecommerce_taller"""
 from pathlib import Path
 import joblib
 import numpy as np
@@ -938,12 +1029,13 @@ cliente inexistente o total ≤ 0.
 """)`
     };
 
-    let state = {
+    const state = {
       groups: [],
       rootFiles: [],
-      currentPath: "",
-      filter: "",
-      syncedFromGithub: false
+      currentRoute: "inicio",
+      syncedFromGithub: false,
+      syncLabel: "Catálogo integrado",
+      totalBytes: 4820000
     };
 
     const $ = (id) => document.getElementById(id);
@@ -974,23 +1066,39 @@ cliente inexistente o total ≤ 0.
         .replace(/"/g, "&quot;");
     }
 
+    function fileIcon(path) {
+      const ext = extOf(path);
+      if (ext === "html" || ext === "htm") return "🌐";
+      if (ext === "md") return "📝";
+      if (ext === "ipynb") return "📓";
+      if (ext === "py") return "🐍";
+      if (ext === "joblib" || ext === "pkl" || ext === "pt") return "🧠";
+      if (ext === "txt") return "📦";
+      return "📄";
+    }
+
+    function findGroup(folder) {
+      return state.groups.find((g) => g.folder === folder);
+    }
+
+    function formatSize(bytes) {
+      if (!bytes || bytes <= 0) return "~4.8 MB";
+      if (bytes >= 1024 * 1024) return `~${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+      return `~${Math.max(1, Math.round(bytes / 1024))} KB`;
+    }
+
     function buildInitialCatalog() {
       state.groups = STATIC_PROJECTS.map((p) => ({
-        folder: p.folder,
-        title: p.title,
-        description: p.description,
-        mainHtml: p.mainHtml,
+        ...p,
         externalLinks: p.externalLinks ? [...p.externalLinks] : [],
         files: [...p.files]
       }));
       state.rootFiles = [...STATIC_ROOT_FILES];
+      state.syncLabel = location.protocol === "file:" ? "Modo local (file://)" : "Catálogo integrado";
     }
 
     async function syncFromGithub() {
-      if (location.protocol === "file:") {
-        updateSyncBadge(false, "Modo local (file://)");
-        return;
-      }
+      if (location.protocol === "file:") return;
       try {
         const url = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/git/trees/${DEFAULT_BRANCH}?recursive=1`;
         const res = await fetch(url, { headers: { Accept: "application/vnd.github+json" } });
@@ -1001,20 +1109,19 @@ cliente inexistente o total ≤ 0.
         const blobs = data.tree.filter((item) => item.type === "blob" && item.path !== "index.html");
         const groupMap = new Map();
 
-        // Pre-cargar metadatos conocidos
         for (const p of STATIC_PROJECTS) {
           groupMap.set(p.folder, {
-            folder: p.folder,
-            title: p.title,
-            description: p.description,
-            mainHtml: p.mainHtml,
+            ...p,
             externalLinks: p.externalLinks ? [...p.externalLinks] : [],
             files: []
           });
         }
 
         const rootFiles = [];
+        let bytesSum = 0;
+
         for (const item of blobs) {
+          if (typeof item.size === "number") bytesSum += item.size;
           const parts = item.path.split("/");
           if (parts.length === 1) {
             rootFiles.push({ path: item.path, label: item.path });
@@ -1023,8 +1130,11 @@ cliente inexistente o total ≤ 0.
             if (!groupMap.has(folder)) {
               groupMap.set(folder, {
                 folder,
+                tabLabel: folder,
+                badge: "PROYECTO • REPOSITORIO GITHUB",
+                badgeStyle: "amber",
                 title: folder,
-                description: `Carpeta de proyecto subida al repositorio (${folder}).`,
+                description: `Proyecto subido al repositorio (${folder}). Explora sus archivos, reportes HTML y código fuente.`,
                 mainHtml: null,
                 externalLinks: [],
                 files: []
@@ -1043,13 +1153,12 @@ cliente inexistente o total ≤ 0.
           }
         }
 
-        // Ordenar: HTML primero, luego README, luego código/notebooks
         const rank = (path) => {
           const e = extOf(path);
           if (e === "html" || e === "htm") return 0;
           if (baseName(path).toLowerCase() === "readme.md") return 1;
-          if (e === "ipynb") return 2;
-          if (e === "py" || e === "js" || e === "ts") return 3;
+          if (e === "py" || e === "js" || e === "ts") return 2;
+          if (e === "ipynb") return 3;
           return 4;
         };
 
@@ -1059,154 +1168,92 @@ cliente inexistente o total ≤ 0.
 
         state.groups = Array.from(groupMap.values()).filter((g) => g.files.length > 0);
         state.rootFiles = rootFiles;
+        if (bytesSum > 0) state.totalBytes = bytesSum;
         state.syncedFromGithub = true;
-        updateSyncBadge(true, "Sincronizado con GitHub");
-        renderNav();
+        state.syncLabel = "Sincronizado con GitHub";
+        renderTopTabs();
+        if (state.currentRoute === "inicio") renderOverview();
       } catch (err) {
-        updateSyncBadge(false, "Catálogo integrado");
+        state.syncLabel = "Catálogo integrado";
       }
     }
 
-    function updateSyncBadge(live, text) {
-      $("syncDot").classList.toggle("live", live);
-      $("syncText").textContent = text;
+    function activeFolderFromRoute(route) {
+      if (route.startsWith("proyecto/")) return route.slice("proyecto/".length);
+      if (route.startsWith("embed/")) return route.slice("embed/".length).split("/")[0];
+      if (route !== "inicio" && route.includes("/")) return route.split("/")[0];
+      return null;
     }
 
-    function fileIcon(path) {
-      const ext = extOf(path);
-      if (ext === "html" || ext === "htm") return "🌐";
-      if (ext === "md") return "📝";
-      if (ext === "ipynb") return "📓";
-      if (ext === "py") return "🐍";
-      if (ext === "joblib" || ext === "pkl" || ext === "pt") return "🧠";
-      if (ext === "txt") return "📦";
-      return "📄";
-    }
-
-    function findGroup(folder) {
-      return state.groups.find((g) => g.folder === folder);
-    }
-
-    function renderNav() {
-      const tree = $("navTree");
-      const q = state.filter.trim().toLowerCase();
-      let html = "";
-
-      const overviewActive = state.currentPath === "__inicio__" ? "active" : "";
-      html += `<a class="nav-item ${overviewActive}" href="#inicio">
-        <span>🏠</span><span>Inicio · Todos los trabajos</span>
+    function renderTopTabs() {
+      const activeFolder = activeFolderFromRoute(state.currentRoute);
+      let html = `<a class="nav-tab ${state.currentRoute === "inicio" ? "active" : ""}" href="#inicio">
+        <span>🏠</span><span>Visión General</span>
       </a>`;
 
-      for (const group of state.groups) {
-        const matchedFiles = group.files.filter((f) => {
-          if (!q) return true;
-          return (
-            group.folder.toLowerCase().includes(q) ||
-            group.title.toLowerCase().includes(q) ||
-            f.path.toLowerCase().includes(q) ||
-            f.label.toLowerCase().includes(q)
-          );
-        });
-
-        const matchedLinks = (group.externalLinks || []).filter((l) => {
-          if (!q) return true;
-          return (
-            group.folder.toLowerCase().includes(q) ||
-            l.label.toLowerCase().includes(q) ||
-            l.url.toLowerCase().includes(q)
-          );
-        });
-
-        if (matchedFiles.length === 0 && matchedLinks.length === 0) continue;
-
-        const chooserHash = `proyecto/${group.folder}`;
-        const chooserActive = state.currentPath === chooserHash ? "active" : "";
-
-        html += `<div class="group">
-          <a class="group-header ${chooserActive}" href="#${encodeURI(chooserHash)}" title="Abrir cuadro de elección de ${escapeHtml(group.folder)}">
-            <span>📁 ${escapeHtml(group.folder)}</span>
-            <span>🎛️</span>
-          </a>`;
-
-        html += `<a class="nav-item ${chooserActive}" href="#${encodeURI(chooserHash)}">
-          <span>🎛️</span>
-          <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Cuadro de elección</span>
-          <span class="file-badge">menú</span>
+      for (const g of state.groups) {
+        const isActive = activeFolder === g.folder ? "active" : "";
+        html += `<a class="nav-tab ${isActive}" href="#${encodeURI("proyecto/" + g.folder)}">
+          <span>📊</span><span>${escapeHtml(g.tabLabel || g.folder)}</span>
         </a>`;
-
-        for (const extLink of matchedLinks) {
-          const embedHash = `embed/${group.folder}/${extLink.id}`;
-          const isActive = state.currentPath === embedHash ? "active" : "";
-          html += `<a class="nav-item ${isActive}" href="#${encodeURI(embedHash)}" title="${escapeHtml(extLink.url)}">
-            <span>${extLink.icon || "🚀"}</span>
-            <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(extLink.label)}</span>
-            <span class="file-badge live">live</span>
-          </a>`;
-        }
-
-        for (const f of matchedFiles) {
-          const ext = extOf(f.path);
-          const isActive = state.currentPath === f.path ? "active" : "";
-          const badgeClass = ext === "html" || ext === "htm" ? "file-badge html" : "file-badge";
-          html += `<a class="nav-item ${isActive}" href="#${encodeURI(f.path)}" title="${escapeHtml(f.path)}">
-            <span>${fileIcon(f.path)}</span>
-            <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(f.label)}</span>
-            <span class="${badgeClass}">${escapeHtml(ext || "file")}</span>
-          </a>`;
-        }
-        html += `</div>`;
       }
 
-      const matchedRoot = state.rootFiles.filter((f) => !q || f.path.toLowerCase().includes(q) || f.label.toLowerCase().includes(q));
-      if (matchedRoot.length > 0) {
-        html += `<div class="group">
-          <div class="group-header"><span>📦 Raíz del repositorio</span><span>${matchedRoot.length}</span></div>`;
-        for (const f of matchedRoot) {
-          const isActive = state.currentPath === f.path ? "active" : "";
-          html += `<a class="nav-item ${isActive}" href="#${encodeURI(f.path)}">
-            <span>📄</span>
-            <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(f.label)}</span>
-            <span class="file-badge">${escapeHtml(extOf(f.path) || "file")}</span>
-          </a>`;
-        }
-        html += `</div>`;
+      const appLink = state.groups[0]?.externalLinks?.[0];
+      if (appLink) {
+        const isEmbed = state.currentRoute === `embed/${state.groups[0].folder}/${appLink.id}`;
+        html += `<a class="nav-tab ${isEmbed ? "active" : ""}" href="#${encodeURI(`embed/${state.groups[0].folder}/${appLink.id}`)}">
+          <span>🚀</span><span>App Streamlit</span>
+        </a>`;
       }
 
-      tree.innerHTML = html;
+      $("topTabs").innerHTML = html;
     }
 
-    function renderChoiceBar(folder) {
-      const bar = $("choiceBar");
-      const group = folder ? findGroup(folder) : null;
-      if (!group) {
-        bar.classList.remove("visible");
-        bar.innerHTML = "";
-        return;
+    function renderSubBar(folder, extraRightHtml = "") {
+      const g = folder ? findGroup(folder) : null;
+      if (!g) return "";
+
+      const chooserRoute = `proyecto/${g.folder}`;
+      let chips = `<a class="choice-pill ${state.currentRoute === chooserRoute ? "active" : ""}" href="#${encodeURI(chooserRoute)}">🎛️ Cuadro de elección</a>`;
+
+      for (const extLink of g.externalLinks || []) {
+        const embedRoute = `embed/${g.folder}/${extLink.id}`;
+        chips += `<a class="choice-pill live ${state.currentRoute === embedRoute ? "active" : ""}" href="#${encodeURI(embedRoute)}">${extLink.icon || "🚀"} ${escapeHtml(extLink.label)}</a>`;
       }
 
-      const chooserHash = `proyecto/${group.folder}`;
-      let chips = `<a class="choice-chip ${state.currentPath === chooserHash ? "active" : ""}" href="#${encodeURI(chooserHash)}">🎛️ Cuadro de elección</a>`;
-
-      for (const extLink of group.externalLinks || []) {
-        const embedHash = `embed/${group.folder}/${extLink.id}`;
-        const active = state.currentPath === embedHash ? "active" : "";
-        chips += `<a class="choice-chip live ${active}" href="#${encodeURI(embedHash)}">${extLink.icon || "🚀"} ${escapeHtml(extLink.label)}</a>`;
+      for (const f of g.files) {
+        chips += `<a class="choice-pill ${state.currentRoute === f.path ? "active" : ""}" href="#${encodeURI(f.path)}">${fileIcon(f.path)} ${escapeHtml(f.label)}</a>`;
       }
 
-      for (const f of group.files) {
-        const active = state.currentPath === f.path ? "active" : "";
-        chips += `<a class="choice-chip ${active}" href="#${encodeURI(f.path)}">${fileIcon(f.path)} ${escapeHtml(f.label)}</a>`;
-      }
+      return `<div class="subbar-wrap">
+        <div class="subbar-top">
+          <div class="breadcrumb">
+            <a href="#inicio">Visión General</a>
+            <span>›</span>
+            <a href="#${encodeURI(chooserRoute)}"><strong>${escapeHtml(g.folder)}</strong></a>
+            ${state.currentRoute !== chooserRoute ? `<span>›</span><span>${escapeHtml(baseName(state.currentRoute))}</span>` : ""}
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <button class="btn" id="copyCurrentBtn" style="padding:6px 11px;font-size:12px;">🔗 Copiar enlace</button>
+            ${extraRightHtml}
+          </div>
+        </div>
+        <div class="choice-strip">${chips}</div>
+      </div>`;
+    }
 
-      bar.innerHTML = chips;
-      bar.classList.add("visible");
+    function bindCopyBtn() {
+      const btn = $("copyCurrentBtn");
+      if (!btn) return;
+      btn.onclick = () => {
+        const link = location.href.split("#")[0] + "#" + encodeURI(state.currentRoute);
+        navigator.clipboard?.writeText(link).then(() => showToast("Enlace copiado al portapapeles"));
+      };
     }
 
     function simpleMarkdownToHtml(md) {
       let out = escapeHtml(md);
-      // Bloques de código
       out = out.replace(/```([\w-]*)\n([\s\S]*?)```/g, (_, lang, code) => `<pre><code>${code}</code></pre>`);
-      // Tablas básicas
       out = out.replace(/(?:^|\n)(\|.+\|\n\|[-| :]+\|\n(?:\|.*\|\n?)*)/g, (match, tableBlock) => {
         const rows = tableBlock.trim().split("\n").filter((r) => !/^\|[\s\-:|]+\|$/.test(r));
         if (rows.length === 0) return match;
@@ -1236,41 +1283,96 @@ cliente inexistente o total ≤ 0.
     }
 
     function renderOverview() {
-      renderChoiceBar(null);
-      $("breadcrumb").innerHTML = "<strong>Inicio</strong> · Catálogo central de trabajos";
-      $("viewerMeta").textContent = `${state.groups.length} proyecto(s) registrado(s)`;
-      $("openRawBtn").href = `https://github.com/${REPO_OWNER}/${REPO_NAME}`;
+      const totalFiles = state.groups.reduce((acc, g) => acc + g.files.length, 0);
+      const totalReports = state.groups.reduce((acc, g) => {
+        const htmls = g.files.filter((f) => extOf(f.path) === "html" || extOf(f.path) === "htm").length;
+        return acc + htmls + (g.externalLinks?.length || 0);
+      }, 0);
 
-      const cards = state.groups.map((g) => {
+      const projectCards = state.groups.map((g) => {
         const chooserHref = `#${encodeURI("proyecto/" + g.folder)}`;
+        const mainHtml = g.mainHtml ? `<a class="btn" href="#${encodeURI(g.mainHtml)}">🌐 Informe HTML</a>` : "";
         const extBtns = (g.externalLinks || [])
-          .map((l) => `<a class="btn" href="${escapeHtml(l.url)}" target="_blank" rel="noopener">${l.icon || "🚀"} ${escapeHtml(l.label)} ↗</a>`)
+          .map((l) => `<a class="btn btn-live" href="${escapeHtml(l.url)}" target="_blank" rel="noopener">${l.icon || "🚀"} App Streamlit ↗</a>`)
           .join("");
-        const htmlBtns = g.files
-          .filter((f) => extOf(f.path) === "html" || extOf(f.path) === "htm")
-          .map((f) => `<a class="btn" href="#${encodeURI(f.path)}">🌐 ${escapeHtml(baseName(f.path))}</a>`)
-          .join("");
+        const codeFile = g.files.find((f) => extOf(f.path) === "py");
+        const codeBtn = codeFile ? `<a class="btn" href="#${encodeURI(codeFile.path)}">🐍 Ver código</a>` : "";
 
-        return `<div class="card">
-          <h3>📁 ${escapeHtml(g.title)}</h3>
-          <p>${escapeHtml(g.description || "Proyecto disponible en este repositorio.")}</p>
-          <div style="font-size:12px;color:var(--muted);">Carpeta: <code>${escapeHtml(g.folder)}/</code> · ${g.files.length} archivos</div>
-          <div class="card-actions">
-            <a class="btn btn-primary" href="${chooserHref}">🎛️ Abrir cuadro de elección</a>
-            ${htmlBtns}
-            ${extBtns}
+        return `<article class="project-card">
+          <span class="tag-pill ${escapeHtml(g.badgeStyle || "blue")}">${escapeHtml(g.badge || g.folder)}</span>
+          <h3>${escapeHtml(g.title)}</h3>
+          <p>${escapeHtml(g.description)}</p>
+          <div style="font-size:12.5px;color:var(--muted);">
+            Carpeta: <code>${escapeHtml(g.folder)}/</code> · ${g.files.length} archivos disponibles
           </div>
-        </div>`;
+          <div class="actions-row">
+            <a class="btn btn-primary" href="${chooserHref}">🎛️ Cuadro de elección</a>
+            ${mainHtml}
+            ${extBtns}
+            ${codeBtn}
+          </div>
+        </article>`;
       }).join("");
 
-      $("viewerBody").innerHTML = `<div class="content-pad">
-        <div class="notice">
-          <strong>HTML Único Central (<code>index.html</code>)</strong><br />
-          Todo lo que subas al repositorio <code>${REPO_OWNER}/${REPO_NAME}</code> puede abrirse y visualizarse aquí mismo sin salir de esta página.
-          Selecciona un proyecto para abrir su cuadro de elección con informe, código, documentación y enlaces en vivo.
+      $("appRoot").innerHTML = `
+        <section class="hero">
+          <div class="hero-pill">✨ PORTAFOLIO ACADÉMICO · IA &amp; SERVICIOS</div>
+          <h1>Hub Central de Proyectos y Análisis de Datos</h1>
+          <p>
+            Plataforma de consulta y exploración interactiva de los trabajos desarrollados en Ciencia de Datos e Inteligencia Artificial.
+            Incluye visualizadores web HTML completos, código fuente en Python, notebooks de Jupyter, modelos entrenados y aplicaciones en vivo en Streamlit.
+          </p>
+          <div class="hero-meta">
+            <span>👤 Autor: <strong>David Santiago Garcia Zorro</strong></span>
+            <span>🏛️ Institución: <strong>UPTC</strong></span>
+            <span>💻 Motores: <strong>Python, MongoDB Atlas, Scikit-Learn &amp; Streamlit</strong></span>
+            <span>📊 Visualizaciones: <strong>HTML Interactivo &amp; App en Vivo</strong></span>
+          </div>
+        </section>
+
+        <section class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-icon blue">📑</div>
+            <div>
+              <div class="kpi-value">${state.groups.length}</div>
+              <div class="kpi-label">Proyectos Disponibles</div>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon cyan">🌐</div>
+            <div>
+              <div class="kpi-value">${totalReports}</div>
+              <div class="kpi-label">Reportes HTML &amp; Apps</div>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon violet">💾</div>
+            <div>
+              <div class="kpi-value">${formatSize(state.totalBytes)}</div>
+              <div class="kpi-label">${totalFiles} Archivos &amp; Modelos ML</div>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon emerald">🍃</div>
+            <div>
+              <div class="kpi-value">Python + NoSQL</div>
+              <div class="kpi-label">MongoDB Atlas &amp; Streamlit</div>
+            </div>
+          </div>
+        </section>
+
+        <div class="section-head">
+          <h2 class="section-title">⊞ Proyectos Disponibles</h2>
+          <span class="sync-badge">
+            <span class="dot ${state.syncedFromGithub ? "live" : ""}"></span>
+            <span>${escapeHtml(state.syncLabel)}</span>
+          </span>
         </div>
-        <div class="card-grid">${cards}</div>
-      </div>`;
+
+        <section class="projects-grid">
+          ${projectCards}
+        </section>
+      `;
     }
 
     function renderProjectChooser(folder) {
@@ -1279,22 +1381,23 @@ cliente inexistente o total ≤ 0.
         renderOverview();
         return;
       }
-      renderChoiceBar(folder);
-      $("breadcrumb").innerHTML = `<strong>${escapeHtml(g.folder)}</strong> · Cuadro de elección`;
-      $("viewerMeta").textContent = `${g.files.length} archivo(s)${g.externalLinks?.length ? " + app en vivo" : ""}`;
-      $("openRawBtn").href = `https://github.com/${REPO_OWNER}/${REPO_NAME}/tree/${DEFAULT_BRANCH}/${encodeURI(g.folder)}`;
+
+      const subBar = renderSubBar(
+        folder,
+        `<a class="btn" style="padding:6px 11px;font-size:12px;" href="https://github.com/${REPO_OWNER}/${REPO_NAME}/tree/${DEFAULT_BRANCH}/${encodeURI(g.folder)}" target="_blank" rel="noopener">📂 Ver carpeta en GitHub ↗</a>`
+      );
 
       const extCards = (g.externalLinks || []).map((l) => `
         <div class="choice-card featured">
-          <div class="choice-card-top">
+          <div class="choice-head">
             <h3>${l.icon || "🚀"} ${escapeHtml(l.label)}</h3>
-            <span class="file-badge live">Streamlit Live</span>
+            <span class="ext-badge live">Streamlit Live</span>
           </div>
-          <p>${escapeHtml(l.description || "Aplicación web desplegada.")}</p>
-          <div style="font-size:12px;font-family:var(--mono);color:#8bf7c8;word-break:break-all;">${escapeHtml(l.url)}</div>
-          <div class="card-actions">
-            <a class="btn btn-primary" href="#${encodeURI(`embed/${g.folder}/${l.id}`)}">🖥️ Ver aquí dentro</a>
-            <a class="btn" href="${escapeHtml(l.url)}" target="_blank" rel="noopener">↗ Abrir Streamlit</a>
+          <p>${escapeHtml(l.description)}</p>
+          <div class="path-code">${escapeHtml(l.url)}</div>
+          <div class="actions-row">
+            <a class="btn btn-primary" href="#${encodeURI(`embed/${g.folder}/${l.id}`)}">🖥️ Ver embebida aquí</a>
+            <a class="btn btn-live" href="${escapeHtml(l.url)}" target="_blank" rel="noopener">↗ Abrir Streamlit</a>
           </div>
         </div>
       `).join("");
@@ -1312,29 +1415,17 @@ cliente inexistente o total ≤ 0.
               : ext === "ipynb"
                 ? "📓 Ver Notebook"
                 : isBin
-                  ? "🧠 Ver / Descargar modelo"
-                  : "📄 Ver archivo";
+                  ? "🧠 Ver / Descargar"
+                  : "📄 Abrir archivo";
 
-        const defaultRole = isHtml
-          ? "Documento HTML completo renderizado dentro de este portal."
-          : ext === "md"
-            ? "Resumen, estructura y detalles del proyecto."
-            : ext === "py"
-              ? "Código fuente ejecutable en Python."
-              : ext === "ipynb"
-                ? "Notebook de Jupyter con celdas y salidas."
-                : isBin
-                  ? "Artefacto binario serializado del modelo."
-                  : "Archivo incluido en la carpeta del proyecto.";
-
-        return `<div class="choice-card">
-          <div class="choice-card-top">
+        return `<div class="choice-card ${isHtml ? "primary-doc" : ""}">
+          <div class="choice-head">
             <h3>${fileIcon(f.path)} ${escapeHtml(f.label)}</h3>
-            <span class="file-badge ${isHtml ? "html" : ""}">${escapeHtml(ext || "file")}</span>
+            <span class="ext-badge ${isHtml ? "html" : ""}">${escapeHtml(ext || "file")}</span>
           </div>
-          <p>${escapeHtml(f.role || defaultRole)}</p>
-          <div style="font-size:12px;font-family:var(--mono);color:var(--muted);word-break:break-all;">${escapeHtml(f.path)}</div>
-          <div class="card-actions">
+          <p>${escapeHtml(f.role || "Archivo incluido dentro del proyecto.")}</p>
+          <div class="path-code">${escapeHtml(f.path)}</div>
+          <div class="actions-row">
             <a class="btn btn-primary" href="#${encodeURI(f.path)}">${actionLabel}</a>
             ${isBin
               ? `<a class="btn" href="${encodeURI(f.path)}" download>⬇ Descargar</a>`
@@ -1343,86 +1434,104 @@ cliente inexistente o total ≤ 0.
         </div>`;
       }).join("");
 
-      $("viewerBody").innerHTML = `<div class="content-pad">
-        <div class="hero-box">
-          <h1>📁 ${escapeHtml(g.title)}</h1>
-          <p>${escapeHtml(g.description || "")}</p>
-          <div class="hero-meta">
-            <span class="pill">Carpeta: <strong>${escapeHtml(g.folder)}/</strong></span>
-            <span class="pill">${g.files.length} archivos disponibles</span>
-            ${(g.externalLinks || []).map((l) => `<a class="pill" href="${escapeHtml(l.url)}" target="_blank" rel="noopener" style="color:#8bf7c8;border-color:rgba(46,196,134,0.45);">${l.icon || "🚀"} ${escapeHtml(l.url)} ↗</a>`).join("")}
+      $("appRoot").innerHTML = `
+        ${subBar}
+        <section class="hero" style="padding:26px 30px;">
+          <div class="hero-pill">🎛️ CUADRO DE ELECCIÓN · ${escapeHtml(g.folder)}</div>
+          <h1 style="font-size:clamp(21px,2.6vw,28px);">${escapeHtml(g.title)}</h1>
+          <p>${escapeHtml(g.description)}</p>
+          <div class="hero-meta" style="margin-top:16px;padding-top:14px;">
+            <span>📁 Carpeta: <strong>${escapeHtml(g.folder)}/</strong></span>
+            <span>📄 Archivos: <strong>${g.files.length}</strong></span>
+            ${(g.externalLinks || []).map((l) => `<span>🚀 App en vivo: <a href="${escapeHtml(l.url)}" target="_blank" rel="noopener" style="color:#a7f3d0;font-weight:700;">${escapeHtml(l.url)} ↗</a></span>`).join("")}
           </div>
+        </section>
+
+        <div class="section-head">
+          <h2 class="section-title">Elige qué deseas ver del proyecto</h2>
         </div>
 
-        <h2 style="margin:22px 0 6px;font-size:16px;">Elige qué deseas ver de ${escapeHtml(g.folder)}</h2>
-        <p style="margin:0;font-size:13px;color:var(--muted);">Selecciona una opción para ver lo que trae el trabajo, el informe HTML, el código fuente, el notebook o la app en Streamlit.</p>
-
-        <div class="card-grid">
+        <section class="chooser-grid">
           ${extCards}
           ${fileCards}
-        </div>
-      </div>`;
+        </section>
+      `;
+      bindCopyBtn();
     }
 
     function renderExternalEmbed(folder, linkId) {
       const g = findGroup(folder);
       const link = g?.externalLinks?.find((l) => l.id === linkId);
       if (!g || !link) {
-        renderProjectChooser(folder || DEFAULT_PROJECT);
+        renderOverview();
         return;
       }
-      renderChoiceBar(folder);
-      $("breadcrumb").innerHTML = `<strong>${escapeHtml(g.folder)}</strong> / ${escapeHtml(link.label)}`;
-      $("viewerMeta").textContent = "Aplicación externa (Streamlit)";
-      $("openRawBtn").href = link.url;
 
-      $("viewerBody").innerHTML = `
-        <div class="embed-banner">
-          <div>
-            <strong>${link.icon || "🚀"} ${escapeHtml(link.label)}:</strong>
-            <a href="${escapeHtml(link.url)}" target="_blank" rel="noopener">${escapeHtml(link.url)}</a>
-            <span style="color:var(--muted);margin-left:6px;">(Si no carga embebida por políticas de Streamlit, ábrela en pestaña nueva)</span>
+      const subBar = renderSubBar(
+        folder,
+        `<a class="btn btn-live" style="padding:6px 11px;font-size:12px;" href="${escapeHtml(link.url)}" target="_blank" rel="noopener">↗ Abrir Streamlit en pestaña nueva</a>`
+      );
+
+      $("appRoot").innerHTML = `
+        ${subBar}
+        <div class="viewer-panel">
+          <div class="embed-banner">
+            <div>
+              <strong>${link.icon || "🚀"} ${escapeHtml(link.label)}:</strong>
+              <a href="${escapeHtml(link.url)}" target="_blank" rel="noopener">${escapeHtml(link.url)}</a>
+              <span style="margin-left:6px;color:#047857;">(Si Streamlit restringe la vista embebida en tu navegador, usa el botón de la derecha)</span>
+            </div>
+            <a class="btn btn-live" href="${escapeHtml(link.url)}" target="_blank" rel="noopener">↗ Abrir en pestaña nueva</a>
           </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <a class="btn" href="#${encodeURI("proyecto/" + g.folder)}">🎛️ Volver al cuadro de elección</a>
-            <a class="btn btn-primary" href="${escapeHtml(link.url)}" target="_blank" rel="noopener">↗ Abrir Streamlit en pestaña nueva</a>
-          </div>
+          <iframe class="doc-frame" src="${escapeHtml(link.embedUrl || link.url)}" title="${escapeHtml(link.label)}"></iframe>
         </div>
-        <iframe class="doc-frame" style="flex:1;min-height:0;" src="${escapeHtml(link.embedUrl || link.url)}" title="${escapeHtml(link.label)}"></iframe>
       `;
+      bindCopyBtn();
     }
 
     async function renderFile(path) {
       const folder = path.includes("/") ? path.split("/")[0] : null;
-      renderChoiceBar(folder);
-      $("breadcrumb").innerHTML = `<strong>${escapeHtml(path)}</strong>`;
-      $("openRawBtn").href = encodeURI(path);
       const ext = extOf(path);
-      const body = $("viewerBody");
+      const subBar = renderSubBar(
+        folder,
+        `<a class="btn" style="padding:6px 11px;font-size:12px;" href="${encodeURI(path)}" target="_blank" rel="noopener">↗ Abrir archivo directo</a>`
+      );
 
       if (ext === "html" || ext === "htm") {
-        $("viewerMeta").textContent = "Documento HTML embebido";
-        body.innerHTML = `<iframe class="doc-frame" style="flex:1;min-height:0;" src="${encodeURI(path)}" title="${escapeHtml(path)}"></iframe>`;
+        $("appRoot").innerHTML = `
+          ${subBar}
+          <div class="viewer-panel">
+            <iframe class="doc-frame" src="${encodeURI(path)}" title="${escapeHtml(path)}"></iframe>
+          </div>
+        `;
+        bindCopyBtn();
         return;
       }
 
       if (ext === "joblib" || ext === "pkl" || ext === "zip" || ext === "bin" || ext === "pt") {
-        $("viewerMeta").textContent = "Artefacto binario";
-        body.innerHTML = `<div class="content-pad">
-          <div class="notice">
-            <strong>Archivo binario:</strong> <code>${escapeHtml(path)}</code><br />
-            Este archivo es un artefacto serializado (${escapeHtml(ext.toUpperCase())}) utilizado por <code>dss_auditoria.py</code> y no es texto legible en navegador.
-            <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
-              <a class="btn btn-primary" href="${encodeURI(path)}" download>⬇ Descargar ${escapeHtml(baseName(path))}</a>
-              ${folder ? `<a class="btn" href="#${encodeURI("proyecto/" + folder)}">🎛️ Volver al cuadro de elección</a>` : ""}
+        $("appRoot").innerHTML = `
+          ${subBar}
+          <div class="viewer-panel">
+            <div class="notice-box">
+              <strong>Artefacto binario:</strong> <code>${escapeHtml(path)}</code><br />
+              Este archivo es un modelo serializado (${escapeHtml(ext.toUpperCase())}) que lee la consola Streamlit <code>dss_auditoria.py</code>.
+              <div class="actions-row" style="margin-top:14px;">
+                <a class="btn btn-primary" href="${encodeURI(path)}" download>⬇ Descargar ${escapeHtml(baseName(path))}</a>
+              </div>
             </div>
           </div>
-        </div>`;
+        `;
+        bindCopyBtn();
         return;
       }
 
-      $("viewerMeta").textContent = "Cargando archivo...";
-      body.innerHTML = `<div class="content-pad"><div class="notice">Cargando <code>${escapeHtml(path)}</code>...</div></div>`;
+      $("appRoot").innerHTML = `
+        ${subBar}
+        <div class="viewer-panel">
+          <div class="notice-box">Cargando <code>${escapeHtml(path)}</code>...</div>
+        </div>
+      `;
+      bindCopyBtn();
 
       let text = null;
       let usedFallback = false;
@@ -1435,36 +1544,42 @@ cliente inexistente o total ≤ 0.
           text = LOCAL_TEXT_FALLBACK[path];
           usedFallback = true;
         } else {
-          $("viewerMeta").textContent = "Vista directa limitada";
-          body.innerHTML = `<div class="content-pad">
-            <div class="notice">
-              No se pudo leer <code>${escapeHtml(path)}</code> directamente en el navegador (${escapeHtml(err.message)}).<br />
-              Si abriste <code>index.html</code> con doble clic (<code>file://</code>), los navegadores restringen la lectura de archivos <code>.ipynb</code> por CORS local; al abrirlo desde <strong>GitHub Pages</strong> o con un servidor local funcionará automáticamente.
-              <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
-                <a class="btn btn-primary" href="${encodeURI(path)}" target="_blank" rel="noopener">↗ Abrir archivo directamente</a>
-                <a class="btn" href="#${encodeURI(DEFAULT_ENTRY)}">🌐 Ver informe HTML principal</a>
+          $("appRoot").innerHTML = `
+            ${subBar}
+            <div class="viewer-panel">
+              <div class="notice-box">
+                No se pudo leer <code>${escapeHtml(path)}</code> directamente (${escapeHtml(err.message)}).<br />
+                Al abrir <code>index.html</code> desde <strong>GitHub Pages</strong> o un servidor HTTP se visualizará aquí automáticamente.
+                <div class="actions-row" style="margin-top:12px;">
+                  <a class="btn btn-primary" href="${encodeURI(path)}" target="_blank" rel="noopener">↗ Abrir archivo directamente</a>
+                </div>
               </div>
             </div>
-          </div>`;
+          `;
+          bindCopyBtn();
           return;
         }
       }
 
       if (ext === "md") {
-        $("viewerMeta").textContent = usedFallback ? "Markdown (copia local integrada)" : "Markdown";
-        body.innerHTML = `<div class="content-pad"><div class="md-view">${simpleMarkdownToHtml(text)}</div></div>`;
+        $("appRoot").innerHTML = `
+          ${subBar}
+          <div class="viewer-panel">
+            <div class="md-view">${simpleMarkdownToHtml(text)}</div>
+          </div>
+        `;
+        bindCopyBtn();
         return;
       }
 
       if (ext === "ipynb") {
-        $("viewerMeta").textContent = "Jupyter Notebook";
         const nb = JSON.parse(text);
         const cellsHtml = (nb.cells || []).map((cell, idx) => {
           const src = Array.isArray(cell.source) ? cell.source.join("") : (cell.source || "");
           if (cell.cell_type === "markdown") {
             return `<div class="nb-cell">
               <div class="nb-cell-head">Markdown [${idx + 1}]</div>
-              <div class="nb-cell-body md-view" style="border:none;padding:14px 18px;">${simpleMarkdownToHtml(src)}</div>
+              <div class="md-view" style="padding:16px 20px;">${simpleMarkdownToHtml(src)}</div>
             </div>`;
           }
           const outputs = (cell.outputs || []).map((o) => {
@@ -1483,20 +1598,27 @@ cliente inexistente o total ≤ 0.
           </div>`;
         }).join("");
 
-        body.innerHTML = `<div class="content-pad">${cellsHtml}</div>`;
+        $("appRoot").innerHTML = `
+          ${subBar}
+          <div class="viewer-panel">
+            <div class="nb-wrap">${cellsHtml}</div>
+          </div>
+        `;
+        bindCopyBtn();
         return;
       }
 
-      $("viewerMeta").textContent = `Archivo ${ext ? ext.toUpperCase() : "texto"} · ${text.split("\n").length} líneas${usedFallback ? " (copia local)" : ""}`;
-      body.innerHTML = `<div class="content-pad">
-        <div class="code-box">
-          <div class="code-box-head">
-            <span>${escapeHtml(path)}</span>
-            <button class="btn" id="copyCodeBtn" style="padding:4px 9px;">📋 Copiar</button>
+      $("appRoot").innerHTML = `
+        ${subBar}
+        <div class="viewer-panel">
+          <div class="code-head">
+            <span>${escapeHtml(path)} · ${text.split("\n").length} líneas${usedFallback ? " (copia local)" : ""}</span>
+            <button class="btn" id="copyCodeBtn" style="padding:5px 10px;font-size:12px;">📋 Copiar código</button>
           </div>
-          <pre>${escapeHtml(text)}</pre>
+          <pre class="code-pre">${escapeHtml(text)}</pre>
         </div>
-      </div>`;
+      `;
+      bindCopyBtn();
       $("copyCodeBtn").onclick = () => {
         navigator.clipboard?.writeText(text).then(() => showToast("Código copiado al portapapeles"));
       };
@@ -1504,52 +1626,24 @@ cliente inexistente o total ≤ 0.
 
     function navigateFromHash() {
       const rawHash = decodeURI(location.hash.replace(/^#/, ""));
-      if (!rawHash) {
-        state.currentPath = `proyecto/${DEFAULT_PROJECT}`;
-      } else if (rawHash === "inicio") {
-        state.currentPath = "__inicio__";
-      } else {
-        state.currentPath = rawHash;
-      }
-      renderNav();
+      state.currentRoute = rawHash || "inicio";
+      renderTopTabs();
 
-      if (state.currentPath === "__inicio__") {
+      if (state.currentRoute === "inicio") {
         renderOverview();
-      } else if (state.currentPath.startsWith("proyecto/")) {
-        renderProjectChooser(state.currentPath.slice("proyecto/".length));
-      } else if (state.currentPath.startsWith("embed/")) {
-        const rest = state.currentPath.slice("embed/".length);
+      } else if (state.currentRoute.startsWith("proyecto/")) {
+        renderProjectChooser(state.currentRoute.slice("proyecto/".length));
+      } else if (state.currentRoute.startsWith("embed/")) {
+        const rest = state.currentRoute.slice("embed/".length);
         const slash = rest.indexOf("/");
         const folder = slash === -1 ? rest : rest.slice(0, slash);
         const linkId = slash === -1 ? "" : rest.slice(slash + 1);
         renderExternalEmbed(folder, linkId);
       } else {
-        renderFile(state.currentPath);
+        renderFile(state.currentRoute);
       }
-      $("sidebar").classList.remove("open");
+      window.scrollTo({ top: 0, behavior: "instant" });
     }
-
-    $("searchInput").addEventListener("input", (e) => {
-      state.filter = e.target.value;
-      renderNav();
-    });
-
-    $("refreshBtn").addEventListener("click", () => {
-      syncFromGithub().then(() => showToast("Índice actualizado"));
-    });
-
-    $("copyLinkBtn").addEventListener("click", () => {
-      const link = location.href.split("#")[0] + (state.currentPath === "__inicio__" ? "#inicio" : "#" + encodeURI(state.currentPath));
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(link).then(() => showToast("Enlace copiado: " + link));
-      } else {
-        showToast(link);
-      }
-    });
-
-    $("menuBtn").addEventListener("click", () => {
-      $("sidebar").classList.toggle("open");
-    });
 
     window.addEventListener("hashchange", navigateFromHash);
 
